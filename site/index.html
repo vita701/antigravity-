@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>국내 랜섬웨어 피해 주장 현황</title>
-<meta name="claude:search" content="ransomware.live의 대한민국(KOR) 랜섬웨어 피해 주장 목록을 한국어로 옮기고 기업정보를 덧붙인 조회 페이지. 월별 추이 차트, 그룹·섹터 분포, 검색과 필터가 되는 피해 기업 카드·표, 기업별 상세 정보(업종, 상장, 소재지, 식별 신뢰도, 인포스틸러 통계)를 보여준다. 위협 인텔리전스 대시보드, 랜섬웨어 유출 사이트 모니터링, 피해 기업 조회 도구.">
+<meta name="claude:search" content="ransomware.live의 대한민국(KOR) 랜섬웨어 피해 주장 목록에 국가 분류가 누락·오분류된 국내 기업 유출 주장과 언론 보도 사건을 보완해 한국어로 옮기고 기업정보를 덧붙인 조회 페이지. 월별 추이 차트, 그룹·섹터 분포, 검색과 필터가 되는 피해 기업 카드·표, 기업별 상세 정보(업종, 상장, 소재지, 식별 신뢰도, 인포스틸러 통계)를 보여준다. 위협 인텔리전스 대시보드, 랜섬웨어 유출 사이트 모니터링, 피해 기업 조회 도구.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+KR:wght@400;600&display=swap">
@@ -14,7 +14,8 @@
 --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5b6271,#9ba4b4);
 --line:light-dark(#e2e5eb,#262b35);--panel:light-dark(#f5f6f8,#161a22);--red:light-dark(#c1121f,#ff5c63);
 --blue:light-dark(#0b4f8a,#79b0e3);--blue-bg:light-dark(#0b4f8a,#0b2f52);--off:light-dark(#c9ced8,#3a414e);
---ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#9a6200,#f0b44c)}
+--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#9a6200,#f0b44c);
+--blue2:light-dark(#7fa9d6,#3f6f9f);--press:light-dark(#b9c0cc,#4a5260)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Literata","Noto Serif KR",serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
@@ -41,6 +42,7 @@ h3{font-size:18px}
 #chart svg{display:block;width:100%}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s}
 .callouts{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 20px;font-size:14px}.callouts .meta{grid-column:1/-1}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:0 0 6px}.lg span{display:inline-flex;gap:6px;align-items:center}.lg i{width:12px;height:12px;border-radius:2px;display:inline-block}
 .callouts li{display:flex;gap:8px}.callouts .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;display:grid;place-items:center}
 .figs{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink)}
 .figs li{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -55,7 +57,7 @@ h3{font-size:18px}
 .bars button{all:unset;cursor:pointer;display:contents}
 .bars .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bars .b{height:14px;background:var(--blue);border-radius:2px}
-.bars .b.r{background:var(--red)}.bars .b.g{background:var(--off)}
+.bars .b.r{background:var(--red)}.bars .b.g{background:var(--off)}.bars .b.l2{background:var(--blue2)}.bars .b.p{background:var(--press)}
 .bars .c{text-align:right;font-variant-numeric:tabular-nums}
 .bars li:hover .t{text-decoration:underline}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
@@ -85,6 +87,8 @@ select{flex:1 1 150px;max-width:220px}
 .chip{font-size:12px;line-height:1;padding:5px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .chip.g{background:var(--blue-bg);color:#fff;border-color:transparent}
 .chip.av{border-color:var(--red);color:var(--red)}.chip.nw{background:var(--red);color:#fff;border-color:transparent}.chip.c-pending{border-style:dashed;color:var(--mute)}
+.chip.rc{border-color:var(--blue);color:var(--blue);border-style:dashed}.chip.pr{background:var(--press);color:var(--ink);border-color:transparent}
+.arts{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.arts .meta{display:block}
 .chip.c-high{border-color:var(--ok);color:var(--ok)}.chip.c-medium{border-color:var(--warn);color:var(--warn)}.chip.c-low,.chip.c-none{color:var(--mute)}
 .meta{font-size:13px;color:var(--mute)}
 .meta i{color:var(--ok);margin-right:3px}.meta .w i{color:var(--warn)}
@@ -148,8 +152,9 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
   <div class="wrap hero-grid">
     <div>
       <h1 id="headline">국내 기업 대상 랜섬웨어 피해 주장</h1>
-      <p class="lede" id="lede">ransomware.live가 랜섬웨어 그룹 유출 사이트에서 수집한 대한민국 피해 주장 목록을 한국어로 옮기고 기업정보를 덧붙였습니다. 불러오는 중…</p>
-      <div id="chart" aria-label="월별 피해 주장 건수 차트"><div class="tip" id="tip"></div></div>
+      <p class="lede" id="lede">ransomware.live가 수집한 대한민국 랜섬웨어 피해 주장과 언론 보도를 한국어로 옮기고 기업정보를 덧붙였습니다. 불러오는 중…</p>
+      <div class="lg" id="chart-lg"></div>
+      <div id="chart" aria-label="월별 피해 건수 차트(출처별 누적)"><div class="tip" id="tip"></div></div>
       <ol class="callouts" id="callouts"></ol>
     </div>
     <ul class="figs" id="figs"></ul>
@@ -161,9 +166,9 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
     <h2 id="bk-title">그룹·섹터 분포</h2>
     <p class="note" id="bk-note">막대를 누르면 아래 목록이 해당 조건으로 걸러집니다.</p>
     <div class="cols" style="margin-top:18px">
-      <div><h3>상위 10개 그룹 <span class="meta">(원본 페이지 차트 기준)</span></h3><ul class="bars" id="b-group"></ul></div>
-      <div><h3>섹터별</h3><ul class="bars" id="b-sector"></ul></div>
-      <div><h3>발견 연도별</h3><ul class="bars" id="b-year"></ul><h3 style="margin-top:22px">기업 식별 신뢰도</h3><ul class="bars" id="b-conf"></ul></div>
+      <div><h3>상위 10개 그룹 <span class="meta">(유출 주장 기준)</span></h3><ul class="bars" id="b-group"></ul></div>
+      <div><h3>섹터별 <span class="meta">(유출 주장 기준)</span></h3><ul class="bars" id="b-sector"></ul></div>
+      <div><h3>출처별</h3><ul class="bars" id="b-src"></ul><h3 style="margin-top:22px">발견 연도별 <span class="meta">(유출 주장 기준)</span></h3><ul class="bars" id="b-year"></ul><h3 style="margin-top:22px">기업 식별 신뢰도</h3><ul class="bars" id="b-conf"></ul></div>
     </div>
   </div>
 </section>
@@ -173,7 +178,8 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
     <h2 id="list-title">피해 기업 목록</h2>
     <div class="tools">
       <div class="row">
-        <input type="search" id="q" placeholder="기업명(한글·영문), 그룹, 업종, 설명 검색" aria-label="검색">
+        <input type="search" id="q" placeholder="기업명(한글·영문), 그룹, 업종, 설명·기사 제목 검색" aria-label="검색">
+        <select id="f-src" aria-label="출처"></select>
         <select id="f-group" aria-label="그룹"></select>
         <select id="f-sector" aria-label="섹터"></select>
         <select id="f-year" aria-label="연도"></select>
@@ -213,10 +219,16 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
         <li><i class="fa-solid fa-pen-to-square"></i> 피해 기업 부인·업데이트</li>
       </ul>
       <p style="margin-top:10px">초록색은 해당 정보 있음, 회색은 없음. 오른쪽 끝 아이콘은 섹터입니다.</p>
+      <h3 style="margin-top:18px">출처 구분</h3>
+      <ul class="legend">
+        <li><b>유출 주장(KOR)</b> — 원본 대한민국 페이지에 있는 항목</li>
+        <li><b>유출 주장(국가 재분류)</b> — 원본이 국가를 공란·타국으로 분류했으나 .kr 도메인·한글·국내 소재 근거로 국내 기업으로 판단한 항목</li>
+        <li><b>언론 보도</b> — 유출 사이트 게시 없이 보도로 확인된 사건(그룹 미상 다수)</li>
+      </ul>
     </div>
     <div>
       <h3>데이터 출처</h3>
-      <p id="src-text">피해 주장 데이터: ransomware.live 대한민국 페이지(카드 목록·상위 그룹 차트)를 그대로 수집했고, 각 게시물의 전체 설명은 같은 사이트의 공개 API에서 보충했습니다.</p>
+      <p id="src-text">세 가지 원본을 씁니다. ① ransomware.live 대한민국 페이지(카드 목록)를 그대로 수집하고 전체 설명은 공개 API에서 보충, ② 같은 사이트의 연도별 전체 피해 목록 중 국가가 공란·타국인 국내 기업 항목(국가 재분류), ③ 같은 사이트의 대한민국 언론 보도 목록입니다.</p>
       <p>한글 번역과 기업정보(한글 상호, 업종, 소재지, 상장, 규모 등)는 공개 정보를 바탕으로 덧붙인 것이며, 기업별 식별 신뢰도와 근거를 함께 표시합니다. 신뢰도 '낮음·불가'는 실제 기업과 다를 수 있습니다.</p>
       <p id="src-links"></p>
       <p id="removed" hidden></p>
@@ -248,6 +260,8 @@ const SECTOR={'Manufacturing':['제조','fa-industry'],'Technology':['기술·IT
 'Other':['기타','fa-ellipsis'],'Government & Defense':['정부·국방','fa-landmark'],'Agriculture and Food Production':['농업·식품','fa-seedling'],'Not Found':['미분류','fa-question-circle']};
 const sk=s=>(SECTOR[s]||[s||'미분류','fa-question-circle']);
 const CONF={high:'높음',medium:'보통',low:'낮음',none:'식별 불가',pending:'보강 대기'};
+const SRC={leak:'유출 주장(KOR)',reclass:'유출 주장(국가 재분류)',press:'언론 보도'};const SRCS=Object.keys(SRC);
+const SRCCLS={leak:'',reclass:'l2',press:'p'};const SRCCOL={leak:'var(--blue)',reclass:'var(--blue2)',press:'var(--press)'};
 const ICONS=[
  ['website','fas fa-globe-americas','웹사이트 확인','웹사이트 정보 없음'],
  ['infostealer','fas fa-user-secret','인포스틸러 감염 데이터 있음','인포스틸러 정보 없음'],
@@ -258,35 +272,37 @@ const ICONS=[
  ['press','fa-solid fa-newspaper','언론 보도 확인','언론 보도 미탐지'],
  ['update','fa-solid fa-pen-to-square','피해 기업 부인·업데이트','업데이트 정보 없음']];
 
-let D=null,V=[],byId=new Map(),view='card';
+let D=null,V=[],CL=[],byId=new Map(),view='card';
 const today=new Date();const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const ago=s=>{if(!s)return '';const n=Math.round((parseD(ymd(today))-parseD(s))/864e5);if(n<=0)return '오늘';if(n===1)return '어제';if(n<31)return n+'일 전';if(n<365)return Math.floor(n/30)+'개월 전';return Math.floor(n/365)+'년 전'};
 const dispName=v=>v.co.name_ko||v.co.name_en||v.name;
 const isIntl=v=>!!v.co.foreign_suspect;
+const isPress=v=>v.source==='press';
+const cnt=(arr,f)=>{const o={};arr.forEach(v=>{const k=f(v);o[k]=(o[k]||0)+1});return o};
+function srcChip(v){if(v.source==='reclass')return `<span class="chip rc" title="원본 국가 분류: ${esc(v.orig_country||'공란')}">국가 재분류 · 원 분류 ${esc(v.orig_country||'공란')}</span>`;if(isPress(v))return '<span class="chip pr">언론 보도</span>';return ''}
 
 /* ---------- 개요 ---------- */
 function overview(){
   const m=D.meta,snapDate=(m.updated||'').slice(0,10)||ymd(today);
-  const lu=m.last_update||{};
-  $('snap').innerHTML=`원본 <a href="${esc(m.source_url)}">ransomware.live/map/KOR</a> · 원본 기준 ${esc(m.updated||snapDate)}${m.fetched_at?` · 수집 ${esc(m.fetched_at)}`:''}${lu.new_count?` · 직전 갱신 대비 신규 <b>${num(lu.new_count)}</b>건`:''}`;
-  const y=c=>V.filter(v=>v.discovered.startsWith(c)).length;
+  const lu=m.last_update||{},sc=cnt(V,v=>v.source);
+  $('snap').innerHTML=`원본 <a href="${esc(m.source_url)}">ransomware.live/map/KOR</a> 외 2종 · 원본 기준 ${esc(m.updated||snapDate)}${m.fetched_at?` · 수집 ${esc(m.fetched_at)}`:''}${lu.new_count?` · 직전 갱신 대비 신규 <b>${num(lu.new_count)}</b>건`:''}`;
+  const y=c=>CL.filter(v=>v.discovered.startsWith(c)).length;
   const y26=y('2026'),y25=y('2025');
   const last30=V.filter(v=>(parseD(snapDate)-parseD(v.discovered))/864e5<=30).length;
   const auto=V.filter(v=>v.co.auto_value_chain).length;
   const intl=V.filter(isIntl).length;
-  const istl=V.filter(v=>v.icons.infostealer).length;
-  const top=m.top_groups[0]||{group:'',count:0};const gname=(V.find(v=>v.group_slug.toLowerCase()===top.group.toLowerCase())||{}).group||top.group;
+  const gc=Object.entries(cnt(CL,v=>v.group)).sort((a,b)=>b[1]-a[1]);const [gname,gn]=gc[0]||['',0];
   const growth=y25?Math.round((y26/y25-1)*100):0;
   $('headline').textContent=`2026년 국내 기업 랜섬웨어 피해 주장 ${y26}건, 전년의 ${(y26/(y25||1)).toFixed(1)}배`;
-  $('lede').textContent=`ransomware.live가 유출 사이트에서 수집한 대한민국 피해 주장 ${V.length}건(${V.map(v=>v.discovered).sort()[0]?.slice(0,7)}~${snapDate.slice(0,7)})을 한국어로 옮기고 기업정보를 덧붙였습니다. 아래는 발견 월 기준 건수입니다.`;
+  $('lede').textContent=`ransomware.live 대한민국 페이지의 유출 주장 ${sc.leak||0}건에, 같은 사이트 전체 목록에서 국가가 누락·오분류된 국내 기업 ${sc.reclass||0}건과 언론 보도로만 확인된 사건 ${sc.press||0}건을 더해 ${V.length}건(${V.map(v=>v.discovered).sort()[0]?.slice(0,7)}~${snapDate.slice(0,7)})을 한국어로 옮기고 기업정보를 덧붙였습니다. 아래는 발견 월 기준 출처별 건수입니다.`;
   const figs=[
-   [V.length,'건','전체 피해 주장',`${esc(m.csirt)} 등록 · 원본 페이지 기준`],
-   [y26,'건','2026년 발견',`2025년 ${y25}건 대비 +${growth}%`],
-   [last30,'건','스냅샷 전 30일',`${snapDate} 기준`],
-   [top.count,'건',`최다 그룹 · ${gname}`,`전체의 ${Math.round(top.count/V.length*100)}%`],
+   [V.length,'건','전체(유출 주장+언론 보도)',`유출 주장 ${num(CL.length)} · 언론 보도 ${num(sc.press||0)}`],
+   [y26,'건','2026년 유출 주장',`2025년 ${y25}건 대비 +${growth}%`],
+   [last30,'건','스냅샷 전 30일',`${snapDate} 기준 · 언론 보도 포함`],
+   [gn,'건',`최다 그룹 · ${gname}`,`유출 주장의 ${Math.round(gn/(CL.length||1)*100)}%`],
+   [sc.reclass||0,'건','국가 재분류로 보완',`원본 KOR 목록 ${sc.leak||0}건 대비 +${Math.round((sc.reclass||0)/(sc.leak||1)*100)}%`],
    [auto,'건','자동차·모빌리티 밸류체인','완성차·부품·소재·배터리'],
-   [istl,'건','인포스틸러 감염 데이터 확인','임직원·사용자 계정 유출 흔적'],
    [intl,'건','해외 기업 오분류 의심','국가 확인 필요'],
   ];
   $('figs').innerHTML=figs.map(f=>`<li><div class="v">${num(f[0])}<small>${f[1]}</small></div><div class="k">${esc(f[2])}</div>${f[3]?`<div class="d">${f[3]}</div>`:''}</li>`).join('');
@@ -294,38 +310,40 @@ function overview(){
 
 /* ---------- 월별 추이 차트 ---------- */
 function months(){
-  const ds=V.map(v=>v.discovered.slice(0,7)).sort();
   const end=(D.meta.updated||ymd(today)).slice(0,7);
   const start='2024-01';const out=[];let [y,m]=start.split('-').map(Number);
   while(true){const k=`${y}-${String(m).padStart(2,'0')}`;out.push(k);if(k>=end)break;m++;if(m>12){m=1;y++}}
-  const cnt=Object.fromEntries(out.map(k=>[k,0]));ds.forEach(k=>{if(k in cnt)cnt[k]++});
-  return {keys:out,cnt,before:ds.filter(k=>k<start).length};
+  const by=Object.fromEntries(out.map(k=>[k,{leak:0,reclass:0,press:0,all:0}]));
+  V.forEach(v=>{const k=v.discovered.slice(0,7);if(by[k]){by[k][v.source]++;by[k].all++}});
+  return {keys:out,by,before:V.filter(v=>v.discovered.slice(0,7)<start).length};
 }
-function topGroupOf(mk){const c={};V.filter(v=>v.discovered.startsWith(mk)).forEach(v=>c[v.group]=(c[v.group]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||['',0]}
-function callouts(cnt){
+function topGroupOf(mk){const c=cnt(CL.filter(v=>v.discovered.startsWith(mk)),v=>v.group);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||['',0]}
+function callouts(by){
   const notes={'2025-09':'자산운용사 연쇄 공개(“Korean Leak”)','2026-06':'금융·제조 동시다발 게시','2026-10':'항만·해운·물류 일괄 게시','2026-11':'제조·IT 기업 연쇄 게시'};
-  return Object.keys(notes).filter(k=>cnt[k]).map(k=>{const [g,n]=topGroupOf(k);return {k,txt:`${k.slice(0,4)}년 ${+k.slice(5)}월 ${cnt[k]}건 — ${g} ${n}건, ${notes[k]}`}});
+  return Object.keys(notes).filter(k=>by[k]).map(k=>{const [g,n]=topGroupOf(k);const c=by[k].leak+by[k].reclass;return {k,txt:`${k.slice(0,4)}년 ${+k.slice(5)}월 유출 주장 ${c}건 — ${g} ${n}건, ${notes[k]}`}});
 }
 function drawChart(){
   const box=$('chart');const W=box.clientWidth;if(!W||!D)return;
-  const {keys,cnt,before}=months();const C=callouts(cnt);
+  const {keys,by,before}=months();const C=callouts(by);
+  $('chart-lg').innerHTML=SRCS.map(k=>`<span><i style="background:${SRCCOL[k]}"></i>${SRC[k]}</span>`).join('')+'<span><i style="background:var(--red);border-radius:50%"></i>주요 급증 월</span>';
   const H=Math.max(220,Math.min(320,W*.42)),top=26,bot=30,left=28,right=6;
-  const max=Math.max(...keys.map(k=>cnt[k]),1);const bw=(W-left-right)/keys.length;
+  const max=Math.max(...keys.map(k=>by[k].all),1);const bw=(W-left-right)/keys.length;
   const ys=v=>top+(H-top-bot)*(1-v/max);
-  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="2024년 1월부터 월별 피해 주장 건수">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="2024년 1월부터 월별 피해 건수, 출처별 누적">`;
   [0,Math.round(max/2),max].forEach(t=>{s+=`<line x1="${left}" x2="${W-right}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--line)"/><text x="${left-6}" y="${ys(t)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${t}</text>`});
-  keys.forEach((k,i)=>{const x=left+i*bw,h=H-bot-ys(cnt[k]);const hl=C.some(c=>c.k===k);
-    s+=`<rect data-k="${k}" x="${x+bw*.12}" y="${ys(cnt[k])}" width="${Math.max(1,bw*.76)}" height="${Math.max(0,h)}" fill="${hl?'var(--red)':'var(--blue)'}" rx="1.5"/>`;
+  keys.forEach((k,i)=>{const x=left+i*bw;let acc=0;
+    SRCS.forEach(src=>{const n=by[k][src];if(!n)return;const y0=ys(acc+n),h=ys(acc)-y0;acc+=n;
+      s+=`<rect x="${x+bw*.12}" y="${y0}" width="${Math.max(1,bw*.76)}" height="${Math.max(0,h-(acc<by[k].all?1:0))}" fill="${SRCCOL[src]}" rx="1"/>`;});
     s+=`<rect data-k="${k}" x="${x}" y="${top}" width="${bw}" height="${H-top-bot}" fill="transparent"/>`;
     if(k.endsWith('-01'))s+=`<text x="${x+2}" y="${H-10}" font-size="12" fill="var(--mute)">${k.slice(0,4)}</text><line x1="${x}" x2="${x}" y1="${H-bot}" y2="${H-bot+5}" stroke="var(--mute)"/>`});
-  C.forEach((c,j)=>{const i=keys.indexOf(c.k);const cx=left+i*bw+bw/2,cy=ys(cnt[c.k]);
+  C.forEach((c,j)=>{const i=keys.indexOf(c.k);const cx=left+i*bw+bw/2,cy=ys(by[c.k].all);
     s+=`<circle cx="${cx}" cy="${cy-13}" r="10" fill="var(--red)"/><text x="${cx}" y="${cy-9}" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff">${j+1}</text>`;});
   s+='</svg>';
   box.querySelector('svg')?.remove();box.insertAdjacentHTML('afterbegin',s);
   $('callouts').innerHTML=(C.map((c,j)=>`<li><span class="n">${j+1}</span><span>${esc(c.txt)}</span></li>`).join(''))+`<li class="meta" style="color:var(--mute)">2024년 이전 발견분 ${before}건은 차트에서 생략. 막대를 누르면 해당 월로 목록이 걸러집니다.</li>`;
   const tip=$('tip');
   box.querySelectorAll('rect[data-k]').forEach(r=>{
-    r.addEventListener('pointermove',e=>{const k=r.dataset.k;tip.textContent=`${k} · ${cnt[k]}건`;tip.style.opacity=1;const b=box.getBoundingClientRect();let x=e.clientX-b.left+10;if(x>W-110)x-=130;tip.style.left=x+'px';tip.style.top=(e.clientY-b.top-34)+'px'});
+    r.addEventListener('pointermove',e=>{const k=r.dataset.k,b0=by[k];tip.textContent=`${k} · ${b0.all}건`+(b0.all?` (KOR ${b0.leak} · 재분류 ${b0.reclass} · 보도 ${b0.press})`:'');tip.style.opacity=1;const b=box.getBoundingClientRect();let x=e.clientX-b.left+10;if(x>W-280)x=Math.max(0,x-290);tip.style.left=x+'px';tip.style.top=(e.clientY-b.top-34)+'px'});
     r.addEventListener('pointerleave',()=>tip.style.opacity=0);
     r.addEventListener('click',()=>{state.month=r.dataset.k;resetSelects();render();location.hash='list';});
   });
@@ -338,25 +356,30 @@ function bars(el,rows,cls,onPick){
   $(el).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{onPick(rows[b.dataset.i]);render();location.hash='list'}));
 }
 function breakdown(){
-  const slugToName={};V.forEach(v=>slugToName[v.group_slug.toLowerCase()]=v.group);
-  bars('b-group',D.meta.top_groups.map(g=>[g.group==='Other'?'기타 그룹':(slugToName[g.group.toLowerCase()]||g.group),g.count,g.group]),r=>r[2]==='Other'?'g':'r',r=>{if(r[2]==='Other')return;resetSelects();$('f-group').value=r[0];state.month=''});
-  const sc={};V.forEach(v=>sc[v.sector]=(sc[v.sector]||0)+1);
+  const gc=Object.entries(cnt(CL,v=>v.group)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const top=gc.slice(0,10),rest=gc.slice(10).reduce((a,g)=>a+g[1],0);
+  bars('b-group',top.map(([g,n])=>[g,n,g]).concat(rest?[['기타 그룹',rest,'Other']]:[]),r=>r[2]==='Other'?'g':'r',r=>{if(r[2]==='Other')return;resetSelects();$('f-group').value=r[2];state.month=''});
+  const sc=cnt(CL,v=>v.sector);
   bars('b-sector',Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[sk(k)[0],n,k]),'',r=>{resetSelects();$('f-sector').value=r[2];state.month=''});
-  const yc={};V.forEach(v=>{const y=v.discovered.slice(0,4);yc[y]=(yc[y]||0)+1});
+  const ss=cnt(V,v=>v.source);
+  bars('b-src',SRCS.filter(k=>ss[k]).map(k=>[SRC[k],ss[k],k]),r=>SRCCLS[r[2]],r=>{resetSelects();$('f-src').value=r[2];state.month=''});
+  const yc=cnt(CL,v=>v.discovered.slice(0,4));
   bars('b-year',Object.entries(yc).sort().map(([k,n])=>[k+'년',n,k]),'',r=>{resetSelects();$('f-year').value=r[2];state.month=''});
-  const cc={};V.forEach(v=>cc[v.co.match_confidence]=(cc[v.co.match_confidence]||0)+1);
+  const cc=cnt(V,v=>v.co.match_confidence);
   bars('b-conf',['high','medium','low','none','pending'].filter(k=>cc[k]).map(k=>[CONF[k],cc[k],k]),r=>r[2]==='high'?'':'g',r=>{resetSelects();$('f-conf').value=r[2];state.month=''});
-  const t0=D.meta.top_groups[0]||{group:'',count:0},tn=slugToName[t0.group.toLowerCase()]||t0.group;
-  const sep=V.filter(v=>v.group===tn&&v.discovered.startsWith('2025-09')).length;
-  $('bk-title').textContent=`${tn} 한 그룹이 전체의 ${Math.round(t0.count/V.length*100)}%`;
-  $('bk-note').textContent=`${tn} ${t0.count}건 중 ${sep}건이 2025년 9월 금융사 연쇄 공개입니다. 막대를 누르면 아래 목록이 해당 조건으로 걸러집니다.`;
+  const [tn,t0]=gc[0]||['',0];
+  const sep=CL.filter(v=>v.group===tn&&v.discovered.startsWith('2025-09')).length;
+  $('bk-title').textContent=`${tn} 한 그룹이 유출 주장의 ${Math.round(t0/(CL.length||1)*100)}%`;
+  $('bk-note').textContent=`유출 주장 ${CL.length}건(KOR ${ss.leak||0} + 국가 재분류 ${ss.reclass||0}) 기준입니다. ${tn} ${t0}건 중 ${sep}건이 2025년 9월 금융사 연쇄 공개입니다. 언론 보도 ${ss.press||0}건은 그룹·섹터 미상이 많아 출처별·식별 신뢰도에만 포함했습니다. 막대를 누르면 아래 목록이 해당 조건으로 걸러집니다.`;
 }
 
 /* ---------- 목록 ---------- */
 const state={month:''};
 function fillSelects(){
   const opt=(id,label,items)=>{$(id).innerHTML=`<option value="">${label}</option>`+items.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')};
-  const gc={};V.forEach(v=>gc[v.group]=(gc[v.group]||0)+1);
+  const ss=cnt(V,v=>v.source);
+  opt('f-src','출처 전체',SRCS.filter(k=>ss[k]).map(k=>[k,`${SRC[k]} (${ss[k]})`]).concat([['claims',`유출 주장 전체 (${CL.length})`]]));
+  const gc=cnt(V.filter(v=>v.group),v=>v.group);
   opt('f-group','그룹 전체',Object.entries(gc).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([g,n])=>[g,`${g} (${n})`]));
   const sc={};V.forEach(v=>sc[v.sector]=(sc[v.sector]||0)+1);
   opt('f-sector','섹터 전체',Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([s,n])=>[s,`${sk(s)[0]} (${n})`]));
@@ -364,11 +387,11 @@ function fillSelects(){
   opt('f-year','연도 전체',Object.entries(yc).sort().reverse().map(([y,n])=>[y,`${y}년 (${n})`]));
   opt('f-conf','식별 신뢰도 전체',['high','medium','low','none','pending'].filter(k=>V.some(v=>v.co.match_confidence===k)).map(k=>[k,CONF[k]]));
 }
-function resetSelects(){['q','f-group','f-sector','f-year','f-conf'].forEach(i=>$(i).value='');$('f-auto').checked=false;$('f-intl').checked=false;$('f-new').checked=false;}
+function resetSelects(){['q','f-src','f-group','f-sector','f-year','f-conf'].forEach(i=>$(i).value='');$('f-auto').checked=false;$('f-intl').checked=false;$('f-new').checked=false;}
 function filtered(){
-  const q=$('q').value.trim().toLowerCase(),g=$('f-group').value,s=$('f-sector').value,y=$('f-year').value,c=$('f-conf').value,au=$('f-auto').checked,ni=$('f-intl').checked,nw=$('f-new').checked;
-  let r=V.filter(v=>(!g||v.group===g)&&(!s||v.sector===s)&&(!y||v.discovered.startsWith(y))&&(!c||v.co.match_confidence===c)&&(!au||v.co.auto_value_chain)&&(!ni||!isIntl(v))&&(!nw||v.is_new)&&(!state.month||v.discovered.startsWith(state.month)));
-  if(q)r=r.filter(v=>[v.name,v.group,v.website,v.co.name_ko,v.co.name_en,v.co.industry_ko,v.co.business_ko,v.co.desc_ko,v.desc_ko,v.co.corp_group,v.co.hq_ko,sk(v.sector)[0],v.desc_full].join(' ').toLowerCase().includes(q));
+  const q=$('q').value.trim().toLowerCase(),src=$('f-src').value,g=$('f-group').value,s=$('f-sector').value,y=$('f-year').value,c=$('f-conf').value,au=$('f-auto').checked,ni=$('f-intl').checked,nw=$('f-new').checked;
+  let r=V.filter(v=>(!src||(src==='claims'?!isPress(v):v.source===src))&&(!g||v.group===g)&&(!s||v.sector===s)&&(!y||v.discovered.startsWith(y))&&(!c||v.co.match_confidence===c)&&(!au||v.co.auto_value_chain)&&(!ni||!isIntl(v))&&(!nw||v.is_new)&&(!state.month||v.discovered.startsWith(state.month)));
+  if(q)r=r.filter(v=>[v.name,v.group,v.website,v.co.name_ko,v.co.name_en,v.co.industry_ko,v.co.business_ko,v.co.desc_ko,v.desc_ko,v.co.corp_group,v.co.hq_ko,sk(v.sector)[0],v.desc_full,SRC[v.source],...(v.articles||[]).map(a=>a.title)].join(' ').toLowerCase().includes(q));
   const so=$('sort').value;
   r.sort(so==='old'?(a,b)=>a.discovered.localeCompare(b.discovered)||a.id-b.id:so==='name'?(a,b)=>dispName(a).localeCompare(dispName(b),'ko'):so==='group'?(a,b)=>a.group.localeCompare(b.group)||b.discovered.localeCompare(a.discovered):(a,b)=>b.discovered.localeCompare(a.discovered)||a.id-b.id);
   return r;
@@ -383,15 +406,15 @@ function card(v){
    <span class="mono" aria-hidden="true">${esc(n.replace(/^\(주\)|^주식회사\s*/,'').trim().charAt(0).toUpperCase())}</span>
    <span class="cb">
     <span class="nm">${esc(n)}</span>${showOrig?`<span class="orig">게시명: ${esc(v.name)}</span>`:''}
-    <span class="chips">${v.is_new?'<span class="chip nw">신규</span>':''}<span class="chip g">${esc(v.group)}</span><span class="chip">${esc(sk(v.sector)[0])}</span>${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span>${isIntl(v)?'<span class="chip c-medium">해외 의심</span>':''}${co.stale?'<span class="chip c-medium">설명 변경·번역 재확인</span>':''}</span>
-    <span class="meta"><i class="fa-solid fa-calendar-days"></i>발견 ${esc(v.discovered)} (${ago(v.discovered)})${v.attack_est?` <span class="w">· <i class="fa-solid fa-triangle-exclamation"></i>공격 추정 ${esc(v.attack_est)}</span>`:''}</span>
-    <span class="desc">${esc(typeof co.desc_ko==='string'?co.desc_ko:v.desc_short)}</span>
+    <span class="chips">${v.is_new?'<span class="chip nw">신규</span>':''}${srcChip(v)}${v.group?`<span class="chip g">${esc(v.group)}</span>`:''}${isPress(v)&&v.sector==='Not Found'?'':`<span class="chip">${esc(sk(v.sector)[0])}</span>`}${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span>${isIntl(v)?'<span class="chip c-medium">해외 의심</span>':''}${co.stale?'<span class="chip c-medium">설명 변경·번역 재확인</span>':''}</span>
+    <span class="meta"><i class="fa-solid fa-calendar-days"></i>${isPress(v)?'보도':'발견'} ${esc(v.discovered)} (${ago(v.discovered)})${isPress(v)&&v.articles?.length>1?` · 기사 ${v.articles.length}건`:''}${v.attack_est?` <span class="w">· <i class="fa-solid fa-triangle-exclamation"></i>공격 추정 ${esc(v.attack_est)}</span>`:''}</span>
+    <span class="desc">${esc(typeof co.desc_ko==='string'&&co.desc_ko?co.desc_ko:isPress(v)?(v.articles?.[0]?.title||v.desc_short):v.desc_short)}</span>
     ${bits?`<span class="co">${bits}</span>`:''}
-    <span class="icons">${iconRow(v)}</span>
+    ${isPress(v)?'':`<span class="icons">${iconRow(v)}</span>`}
    </span></button>`;
 }
 function table(rows){
-  return `<div class="scroll"><table class="stack"><thead><tr><th>발견일</th><th>기업</th><th>그룹</th><th>섹터</th><th>업종</th><th>상장·규모</th><th>식별</th></tr></thead><tbody>${rows.map(v=>`<tr data-id="${v.id}" tabindex="0"><td class="nw">${esc(v.discovered)}</td><td><b>${esc(dispName(v))}</b>${dispName(v)!==v.name?`<br><span class="meta">${esc(v.name)}</span>`:''}</td><td>${esc(v.group)}</td><td>${esc(sk(v.sector)[0])}</td><td>${esc(v.co.industry_ko||'')}</td><td>${esc([v.co.listing,v.co.size_ko].filter(Boolean).join(' · '))}</td><td>${esc(CONF[v.co.match_confidence]||'')}${isIntl(v)?' · 해외 의심':''}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>발견일</th><th>기업</th><th>그룹</th><th>섹터</th><th>업종</th><th>상장·규모</th><th>식별</th></tr></thead><tbody>${rows.map(v=>`<tr data-id="${v.id}" tabindex="0"><td class="nw">${esc(v.discovered)}</td><td><b>${esc(dispName(v))}</b>${dispName(v)!==v.name?`<br><span class="meta">${esc(v.name)}</span>`:''}</td><td>${esc(isPress(v)?(v.group?v.group+' · 언론 보도':'언론 보도'):v.group+(v.source==='reclass'?' · 재분류':''))}</td><td>${esc(isPress(v)&&v.sector==='Not Found'?'':sk(v.sector)[0])}</td><td>${esc(v.co.industry_ko||'')}</td><td>${esc([v.co.listing,v.co.size_ko].filter(Boolean).join(' · '))}</td><td>${esc(CONF[v.co.match_confidence]||'')}${isIntl(v)?' · 해외 의심':''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 let current=[];
 function render(){
@@ -407,26 +430,33 @@ function kv(rows){return `<dl class="kv">${rows.filter(r=>r[1]!=null&&r[1]!=='')
 function link(u,t){u=safeUrl(u);return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t||u)}</a>`:esc(t||'')}
 function openDetail(id){
   const v=byId.get(+id);if(!v)return;const co=v.co;
-  $('d-head').innerHTML=`<h2 id="d-title">${esc(dispName(v))}</h2><div class="chips" style="margin-top:8px"><span class="chip g">${esc(v.group)}</span><span class="chip">${esc(sk(v.sector)[0])}</span>${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span></div>`;
+  $('d-head').innerHTML=`<h2 id="d-title">${esc(dispName(v))}</h2><div class="chips" style="margin-top:8px">${srcChip(v)}${v.group?`<span class="chip g">${esc(v.group)}</span>`:''}${isPress(v)&&v.sector==='Not Found'?'':`<span class="chip">${esc(sk(v.sector)[0])}</span>`}${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span></div>`;
   const is=v.infostealer;
   const fam=is&&is.infostealer_stats?Object.entries(is.infostealer_stats).sort((a,b)=>b[1]-a[1]):[];
   const famMax=fam.length?fam[0][1]:1;
   const same=(v.same_company||[]).map(i=>byId.get(i)).filter(Boolean);
   const ws=safeUrl(v.website);
   $('d-body').innerHTML=`
+   ${isPress(v)?`<h3>보도 정보 (원본)</h3>
+   ${kv([['보도상 기관명',v.name],['보도일',`${v.discovered} (${ago(v.discovered)})`],['언급 그룹',v.group?link(RL+'/group/'+encodeURIComponent(v.group_slug),v.group)+' <span class="meta">(원본 표기)</span>':'미상',1],['웹사이트',ws?link(ws):'',1],['원본 목록',link(D.meta.press_url,'ransomware.live 대한민국 보도 목록 API'),1]])}
+   <h3>관련 기사 <span class="meta">${v.articles?.length||0}건</span></h3>
+   <ul class="arts">${(v.articles||[]).map(a=>`<li>${link(a.url,a.title||a.url)}<span class="meta">${esc(a.date)}</span></li>`).join('')}</ul>
+   <h3>보도 요약</h3>
+   <p class="para">${esc(co.desc_ko||'(요약 번역 대기)')}</p>
+   ${v.desc_full?`<details><summary>원문 요약 보기</summary><p class="orig-text">${esc(v.desc_full)}</p></details>`:''}`:`
    <h3>피해 주장 정보 (원본)</h3>
-   ${kv([['게시명',v.name],['랜섬웨어 그룹',link(RL+'/group/'+encodeURIComponent(v.group_slug),v.group),1],['발견일',`${v.discovered} (${ago(v.discovered)})`],['게시일',v.published],['공격 추정일',v.attack_est],['섹터',sk(v.sector)[0]],['웹사이트',ws?link(ws):(v.website?esc(v.website)+' (마스킹·비정상 주소)':''),1],['유출 용량(주장)',v.data_size&&v.data_size!=='-'?v.data_size:''],['원본 상세',link(RL+v.rl_path,'ransomware.live에서 보기'),1]])}
+   ${kv([['게시명',v.name],['출처',SRC[v.source]],['원본 국가 분류',v.source==='reclass'?(v.orig_country||'공란')+' → 국내 기업으로 재분류':''],['재분류 근거',v.source==='reclass'?v.review_note||v.signal_text||'':''],['랜섬웨어 그룹',link(RL+'/group/'+encodeURIComponent(v.group_slug),v.group),1],['발견일',`${v.discovered} (${ago(v.discovered)})`],['게시일',v.published],['공격 추정일',v.attack_est],['섹터',sk(v.sector)[0]],['웹사이트',ws?link(ws):(v.website?esc(v.website)+' (마스킹·비정상 주소)':''),1],['유출 용량(주장)',v.data_size&&v.data_size!=='-'?v.data_size:''],['원본 상세',link(RL+v.rl_path,'ransomware.live에서 보기'),1]])}
    <ul class="iconlist" style="margin-top:12px">${ICONS.map(([k,c,on,off])=>`<li class="${v.icons[k]?'on':''}"><i class="${c}"></i> ${v.icons[k]?on:off}</li>`).join('')}</ul>
    <h3>그룹 게시 내용</h3>
    <p class="para">${esc(co.desc_ko||'(설명 없음)')}</p>
-   ${v.desc_full?`<details><summary>원문 보기</summary><p class="orig-text">${esc(v.desc_full)}</p></details>`:''}
+   ${v.desc_full?`<details><summary>원문 보기</summary><p class="orig-text">${esc(v.desc_full)}</p></details>`:''}`}
    <h3>기업 정보</h3>
    ${kv([['한글 상호',co.name_ko],['영문 상호',co.name_en],['업종',co.industry_ko],['주요 사업',co.business_ko],['본사',co.hq_ko],['설립',co.founded],['상장',co.listing],['소속 그룹',co.corp_group],['규모',co.size_ko],['매출',co.revenue_ko],['직원 수',co.employees_ko],['홈페이지',co.homepage?link(co.homepage):'',1]])||'<p class="meta">확인된 기업정보가 없습니다.</p>'}
    <div class="flag"><b>식별 신뢰도 ${esc(CONF[co.match_confidence]||'')}</b> — ${esc(co.match_note_ko||'근거 없음')}${co.country_check?`<br><b>국가 확인:</b> ${esc(co.country_check)}`:''}</div>
    ${is?`<h3>인포스틸러 감염 통계 <span class="meta">(Hudson Rock, ${esc(is.domain||'')})</span></h3>
      <div class="stl"><div><b>${num(is.employees)}</b><span>임직원 계정</span></div><div><b>${num(is.users)}</b><span>사용자 계정</span></div><div><b>${num(is.thirdparties)}</b><span>제3자 계정</span></div></div>
      ${fam.length?`<ul class="bars">${fam.slice(0,8).map(([f,n])=>`<li><span class="t">${esc(f)}</span><span class="b" style="width:${Math.max(2,n/famMax*100)}%"></span><span class="c">${num(n)}</span></li>`).join('')}</ul>`:''}`:''}
-   ${same.length?`<h3>같은 기업의 다른 피해 주장</h3><ul>${same.map(s=>`<li><a href="#" data-open="${s.id}">${esc(s.discovered)} · ${esc(s.group)} · ${esc(s.name)}</a></li>`).join('')}</ul>`:''}
+   ${same.length?`<h3>같은 기업의 다른 피해 주장</h3><ul>${same.map(s=>`<li><a href="#" data-open="${s.id}">${esc(s.discovered)} · ${esc(isPress(s)?'언론 보도':s.group)} · ${esc(s.name)}</a></li>`).join('')}</ul>`:''}
    ${co.sources&&co.sources.length?`<h3>기업정보 확인 출처</h3><ul>${co.sources.map(u=>`<li>${link(u)}</li>`).join('')}</ul>`:''}`;
   $('d-body').querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDetail(a.dataset.open)}));
   const dl=$('dlg');if(!dl.open)dl.showModal();dl.scrollTop=0;$('d-body').scrollTop=0;
@@ -434,15 +464,15 @@ function openDetail(id){
 
 /* ---------- 복사 ---------- */
 async function copyList(){
-  const head=['발견일','게시명','한글 상호','그룹','섹터','업종','상장','규모','소재지','식별 신뢰도','해외 의심','웹사이트','ransomware.live'];
-  const lines=[head.join('\t')].concat(current.map(v=>[v.discovered,v.name,v.co.name_ko||'',v.group,sk(v.sector)[0],v.co.industry_ko||'',v.co.listing||'',v.co.size_ko||'',v.co.hq_ko||'',CONF[v.co.match_confidence]||'',isIntl(v)?'Y':'',v.website||'',RL+v.rl_path].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')));
+  const head=['발견일','출처','게시명','한글 상호','그룹','섹터','업종','상장','규모','소재지','식별 신뢰도','해외 의심','웹사이트','ransomware.live'];
+  const lines=[head.join('\t')].concat(current.map(v=>[v.discovered,SRC[v.source]||'',v.name,v.co.name_ko||'',v.group,sk(v.sector)[0],v.co.industry_ko||'',v.co.listing||'',v.co.size_ko||'',v.co.hq_ko||'',CONF[v.co.match_confidence]||'',isIntl(v)?'Y':'',v.website||'',v.rl_path?RL+v.rl_path:(v.articles?.[0]?.url||'')].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')));
   try{await navigator.clipboard.writeText(lines.join('\n'));$('copy').textContent=`${current.length}건 복사됨`}catch(e){$('copy').textContent='복사 실패'}
   setTimeout(()=>$('copy').innerHTML='<i class="fa-regular fa-copy"></i> 목록 복사',2200);
 }
 
 /* ---------- 시작 ---------- */
 function bind(){
-  ['q','f-group','f-sector','f-year','f-conf','f-auto','f-intl','f-new','sort'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',render));
+  ['q','f-src','f-group','f-sector','f-year','f-conf','f-auto','f-intl','f-new','sort'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',render));
   $('reset').addEventListener('click',()=>{resetSelects();state.month='';render()});
   $('v-card').addEventListener('click',()=>{view='card';$('v-card').setAttribute('aria-pressed','true');$('v-table').setAttribute('aria-pressed','false');render()});
   $('v-table').addEventListener('click',()=>{view='table';$('v-table').setAttribute('aria-pressed','true');$('v-card').setAttribute('aria-pressed','false');render()});
@@ -452,7 +482,7 @@ function bind(){
   $('d-close').addEventListener('click',()=>$('dlg').close());
   $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
   const chartObs=new ResizeObserver(()=>drawChart());chartObs.observe($('chart'));
-  addEventListener('claude:export',e=>e.detail.setRows('#out',V.map(v=>({'발견일':v.discovered,'게시명':v.name,'한글 상호':v.co.name_ko||'','그룹':v.group,'섹터':sk(v.sector)[0],'공격 추정일':v.attack_est,'업종':v.co.industry_ko||'','주요 사업':v.co.business_ko||'','상장':v.co.listing||'','규모':v.co.size_ko||'','소재지':v.co.hq_ko||'','식별 신뢰도':CONF[v.co.match_confidence]||'','식별 근거':v.co.match_note_ko||'','국가 확인':v.co.country_check||'','설명(번역)':v.co.desc_ko||'','웹사이트':v.website||'','원본':RL+v.rl_path}))));
+  addEventListener('claude:export',e=>e.detail.setRows('#out',V.map(v=>({'발견일':v.discovered,'출처':SRC[v.source]||'','게시명':v.name,'한글 상호':v.co.name_ko||'','그룹':v.group,'섹터':sk(v.sector)[0],'공격 추정일':v.attack_est,'업종':v.co.industry_ko||'','주요 사업':v.co.business_ko||'','상장':v.co.listing||'','규모':v.co.size_ko||'','소재지':v.co.hq_ko||'','식별 신뢰도':CONF[v.co.match_confidence]||'','식별 근거':v.co.match_note_ko||'','국가 확인':v.co.country_check||'','설명(번역)':v.co.desc_ko||'','웹사이트':v.website||'','원본':v.rl_path?RL+v.rl_path:(v.articles||[]).map(a=>a.url).join(' ')}))));
 }
 async function load(){
   const res=await fetch('data.json');if(!res.ok)throw new Error(res.status);
@@ -461,9 +491,9 @@ async function load(){
   return JSON.parse(txt);
 }
 bind();
-load().then(d=>{D=d;V=d.victims;V.forEach(v=>byId.set(v.id,v));
-  if(d.meta.removed&&d.meta.removed.length){const r=$('removed');r.hidden=false;r.textContent=`직전 갱신 이후 원본에서 삭제된 피해 주장 ${d.meta.removed.length}건: `+d.meta.removed.join(' / ');}
-  $('src-links').innerHTML=`<a href="${esc(d.meta.source_url)}">원본 페이지</a> · <a href="${esc(d.meta.api_url)}">원본 API</a> · <a href="${esc(d.meta.csirt_url)}">국내 CSIRT/CERT ${esc(d.meta.csirt)}</a> · <a href="${esc(d.meta.stats_url)}">국가 통계</a>`;
+load().then(d=>{D=d;V=d.victims;V.forEach(v=>{v.source=v.source||'leak';byId.set(v.id,v)});CL=V.filter(v=>!isPress(v));
+  if(d.meta.removed&&d.meta.removed.length){const r=$('removed');r.hidden=false;r.textContent=`직전 갱신 이후 원본에서 삭제된 항목 ${d.meta.removed.length}건: `+d.meta.removed.join(' / ');}
+  $('src-links').innerHTML=`<a href="${esc(d.meta.source_url)}">원본 페이지</a> · <a href="${esc(d.meta.api_url)}">원본 API</a> · ${d.meta.press_url?`<a href="${esc(d.meta.press_url)}">언론 보도 API</a> · `:''}${d.meta.year_url?`연도별 전체 목록 API(${esc(d.meta.year_url.replace(/^https?:\/\//,''))}, 전체 ${num(d.meta.global_total)}건 중 국가 공란 ${num(d.meta.global_blank_country)}건) · `:''}<a href="${esc(d.meta.csirt_url)}">국내 CSIRT/CERT ${esc(d.meta.csirt)}</a> · <a href="${esc(d.meta.stats_url)}">국가 통계</a>`;
   overview();breakdown();fillSelects();render();drawChart();
 }).catch(e=>{$('count').textContent='데이터를 불러오지 못했습니다: '+e.message});
 }

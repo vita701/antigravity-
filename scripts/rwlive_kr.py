@@ -1,12 +1,21 @@
 """ransomware.live 대한민국(KOR) 피해 주장 수집·보강·빌드 파이프라인.
 
+출처 3종
+  leak    : /map/KOR 페이지 (ransomware.live가 KR로 분류한 유출 사이트 주장)
+  reclass : 전체 연도별 데이터 중 다른 국가·공란으로 분류됐지만 한국 기업으로 보이는 유출 주장
+            (.kr 도메인·한글 = 자동 포함, 'Korea/Seoul' 등 언급만 있으면 검토 후 포함)
+  press   : ransomware.live 언론 보도 기반 국내 사이버 공격 목록 (유출 주장이 아닌 보도된 사고)
+
 기업정보·번역은 순번이 아니라 원본 상세 경로(/id/<키>)로 연결한다.
 원본 목록에 새 건이 추가돼 순서가 바뀌어도 보강값이 다른 기업에 붙지 않는다.
 
 명령
-  update [--offline MAP_HTML API_JSON]
+  update [--full] [--offline MAP_HTML API_JSON [victims_YYYY.json ...] [press.json]]
       원본 수집 → 파싱 → 변경 비교 → site/data.json 빌드.
+      연도별 전체 데이터는 첫 실행·--full이면 2021년부터, 평소엔 올해(1~2월엔 작년 포함)만 다시 받는다.
       보강이 필요한 건(신규, 설명 변경)은 data/pending_enrich.json에 기록.
+  review REVIEW_JSON
+      재분류 후보 검토 결과({key: {include, note}})를 data/reclass_review.json에 반영하고 다시 빌드.
   merge ENRICH_JSON
       보강 결과(키별 레코드 배열)를 data/enrichment.json에 반영하고 다시 빌드.
   build
@@ -17,9 +26,12 @@
   data/enrichment.json    키별 번역·기업정보 (누적, 수동 검수 대상)
   data/overrides.json     키별 수동 수정값, 해외 기업 오분류 의심 키 목록
   data/pending_enrich.json 보강 대기 건 (보강 작업 입력)
+  data/reclass_review.json 재분류 후보 검토 결정 (key → include true/false, note)
+  data/reclass_candidates.json 검토 대기 재분류 후보
   data/last_update.json   마지막 갱신 요약 (신규·삭제·변경 건)
   site/data.json          페이지 데이터
 """
+import base64
 import collections
 import datetime as dt
 import hashlib
@@ -35,6 +47,9 @@ DATA = os.path.join(ROOT, "data")
 SITE = os.path.join(ROOT, "site")
 MAP_URL = "https://www.ransomware.live/map/KOR"
 API_URL = "https://api.ransomware.live/v2/countryvictims/KR"
+YEAR_URL = "https://api.ransomware.live/v2/victims/{}"
+PRESS_URL = "https://api.ransomware.live/v2/countrycyberattacks/KR"
+FIRST_YEAR = 2021
 UA = "Mozilla/5.0 (compatible; kr-ransomware-viewer/1.0)"
 
 CO_FIELDS = ["desc_ko", "name_ko", "name_en", "industry_ko", "business_ko", "hq_ko", "founded", "listing",
@@ -67,7 +82,7 @@ def save(path, obj, compact=False):
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with urllib.request.urlopen(req, timeout=180) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
@@ -154,13 +169,119 @@ def merge_api(data, api):
     return data
 
 
+def rl_key(victim, group):
+    return base64.urlsafe_b64encode(f"{victim}@{group}".encode("utf-8")).decode().rstrip("=")
+
+
+STRONG = re.compile(r"\.kr\b|[가-힣]", re.I)
+WEAK = re.compile(r"\bsouth korea\b|\bkorea\b|\bseoul\b|\bbusan\b|\bincheon\b|\bdaegu\b|\bdaejeon\b|\bgwangju\b|"
+                  r"\bgyeonggi\b|\bulsan\b|\bchangwon\b|\bpyeongtaek\b|\bhwaseong\b|\bansan\b|\bcheonan\b|\bpangyo\b|\bseongnam\b", re.I)
+
+
+def detect_reclass(year_rows):
+    """KR이 아닌 국가(또는 공란)로 분류된 건 중 한국 기업 신호가 있는 것."""
+    out = []
+    for v in year_rows:
+        if (v.get("country") or "").upper() == "KR":
+            continue
+        name_dom = " ".join(str(v.get(k) or "") for k in ("victim", "domain"))
+        desc = str(v.get("description") or "")
+        sig = "strong" if STRONG.search(name_dom) else ("weak" if WEAK.search(name_dom + " " + desc) else None)
+        if not sig:
+            continue
+        m = WEAK.search(name_dom + " " + desc) if sig == "weak" else STRONG.search(name_dom)
+        dom = (v.get("domain") or "").strip()
+        key = rl_key(v.get("victim") or "", v.get("group") or "")
+        row = {
+            "key": key, "source": "reclass", "signal": sig, "signal_text": m.group(0) if m else "",
+            "orig_country": (v.get("country") or "").upper(), "name": (v.get("victim") or "").strip(),
+            "rl_path": "/id/" + key, "group": v.get("group") or "", "group_slug": v.get("group") or "",
+            "discovered": (v.get("discovered") or "")[:10], "attack_est": (v.get("attackdate") or "")[:10],
+            "desc_short": desc[:200], "desc_full": desc, "published": "",
+            "website": dom if dom.startswith("http") else ("https://" + dom if dom else ""),
+            "sector": v.get("activity") or "Not Found", "data_size": v.get("data_size"), "infostealer": None,
+            "icons": {"website": bool(dom), "infostealer": False, "screenshot": bool(v.get("screenshot")),
+                      "ransom": bool(v.get("ransom")), "leak": bool(v.get("data_size")), "duplicate": False,
+                      "press": bool(v.get("press")), "update": False},
+        }
+        if row["attack_est"] == row["discovered"]:
+            row["attack_est"] = ""
+        row["src_hash"] = src_hash(row)
+        out.append(row)
+    return out
+
+
+def normalize_press(items):
+    """언론 보도 목록: 같은 기관·7일 이내 기사는 한 사건으로 묶는다."""
+    def dom(x):
+        return re.sub(r"^www\.", "", (x.get("domain") or "").strip().lower())
+
+    clusters = []
+    for x in sorted(items, key=lambda x: x.get("date") or ""):
+        d = dt.date.fromisoformat((x.get("date") or "1970-01-01")[:10])
+        hit = None
+        for c in clusters:
+            same = (dom(x) and dom(x) in c["doms"]) or (norm(x.get("victim")) in c["names"])
+            if same and (d - c["last"]).days <= 7:
+                hit = c
+                break
+        if hit:
+            hit["items"].append(x)
+            hit["last"] = d
+            hit["doms"].add(dom(x))
+            hit["names"].add(norm(x.get("victim")))
+        else:
+            clusters.append({"first": d, "last": d, "items": [x], "k": dom(x) or norm(x.get("victim")),
+                             "doms": {dom(x)} - {""}, "names": {norm(x.get("victim"))}})
+    out = []
+    for c in clusters:
+        k = c["k"]
+        x0 = c["items"][0]
+        gang = x0.get("claim_gang")
+        gang = "" if str(gang).lower() in ("false", "none", "") else str(gang)
+        site = (x0.get("domain") or "").strip()
+        row = {
+            "key": "p" + hashlib.sha1(f"{k}|{c['first'].isoformat()}".encode()).hexdigest()[:16],
+            "source": "press", "name": (x0.get("victim") or "").strip(), "rl_path": "",
+            "group": gang, "group_slug": gang, "discovered": c["first"].isoformat(), "attack_est": "",
+            "desc_short": (x0.get("summary") or x0.get("description") or "")[:200],
+            "desc_full": "\n\n".join(dict.fromkeys((i.get("summary") or i.get("description") or "").strip() for i in c["items"] if (i.get("summary") or i.get("description")))),
+            "published": "", "website": site if site.startswith("http") else ("https://" + site if site else ""),
+            "sector": "Not Found", "data_size": None, "infostealer": None,
+            "articles": [{"date": (i.get("date") or "")[:10], "title": i.get("title") or "", "url": i.get("url") or ""} for i in c["items"]],
+            "icons": {"website": bool(site), "infostealer": False, "screenshot": False, "ransom": False, "leak": False,
+                      "duplicate": False, "press": True, "update": False},
+        }
+        row["src_hash"] = src_hash(row)
+        out.append(row)
+    return out
+
+
+def included_rows(raw, review):
+    rows = [dict(v, source="leak") for v in raw["victims"]]
+    for v in raw.get("reclass_pool", []):
+        r = review.get(v["key"], {})
+        if (v["signal"] == "strong" and r.get("include", True)) or (v["signal"] == "weak" and r.get("include") is True):
+            rows.append(v)
+    rows += raw.get("press", [])
+    return rows
+
+
+def reclass_candidates(raw, review):
+    return [{"key": v["key"], "name": v["name"], "group": v["group"], "discovered": v["discovered"],
+             "orig_country": v["orig_country"] or "(공란)", "website": v["website"], "signal_text": v["signal_text"],
+             "description": v["desc_full"][:800]}
+            for v in raw.get("reclass_pool", []) if v["signal"] == "weak" and v["key"] not in review]
+
+
 # ---------------------------------------------------------------- 빌드
-def build(raw, enrichment, overrides, last_update):
+def build(raw, enrichment, overrides, last_update, review):
     foreign = set(overrides.get("foreign_suspect", []))
     ov_co = overrides.get("co", {})
-    new_keys = set(last_update.get("new", {}).keys()) if isinstance(last_update.get("new"), dict) else set()
+    new_keys = set((last_update.get("new") or {}).keys())
+    group_names = {v["group_slug"].lower(): v["group"] for v in raw["victims"]}
     rows = []
-    for i, v in enumerate(raw["victims"], 1):
+    for i, v in enumerate(included_rows(raw, review), 1):
         e = enrichment.get(v["key"])
         co = {k: (e or {}).get(k) for k in CO_FIELDS}
         co.update({k: x for k, x in ov_co.get(v["key"], {}).items() if not k.startswith("_")})
@@ -173,13 +294,22 @@ def build(raw, enrichment, overrides, last_update):
         co["stale"] = bool(e) and e.get("_src_hash") not in (None, v["src_hash"])
         ck = re.sub(r"^www\.", "", re.sub(r"^https?://", "", (co.get("company_key") or "").strip().lower())).split("/")[0]
         co["company_key"] = ck or None
-        rows.append({
-            "id": i, "key": v["key"], "name": v["name"], "rl_path": v["rl_path"], "group": v["group"],
+        g = v["group"]
+        if v["source"] == "reclass":
+            g = group_names.get(g.lower(), g[:1].upper() + g[1:])
+        row = {
+            "id": i, "key": v["key"], "source": v["source"], "name": v["name"], "rl_path": v["rl_path"], "group": g,
             "group_slug": v["group_slug"], "discovered": v["discovered"], "published": v.get("published", ""),
             "attack_est": v["attack_est"], "sector": v["sector"], "website": v["website"],
             "desc_short": v["desc_short"], "desc_full": v.get("desc_full", ""), "data_size": v.get("data_size"),
             "icons": v["icons"], "infostealer": v.get("infostealer"), "is_new": v["key"] in new_keys, "co": co,
-        })
+        }
+        if v["source"] == "reclass":
+            row["orig_country"] = v.get("orig_country", "")
+            row["review_note"] = (review.get(v["key"]) or {}).get("note", "") or ("한국 도메인·한글 표기로 자동 포함" if v["signal"] == "strong" else "")
+        if v["source"] == "press":
+            row["articles"] = v.get("articles", [])
+        rows.append(row)
     by_ck = collections.defaultdict(list)
     for r in rows:
         if r["co"]["company_key"]:
@@ -187,12 +317,15 @@ def build(raw, enrichment, overrides, last_update):
     for r in rows:
         ck = r["co"]["company_key"]
         r["same_company"] = [i for i in by_ck.get(ck, []) if i != r["id"]] if ck else []
+    counts = collections.Counter(r["source"] for r in rows)
     return {
         "meta": {
-            "title": raw["title"], "source_url": MAP_URL, "api_url": API_URL, "updated": raw["updated"],
+            "title": raw["title"], "source_url": MAP_URL, "api_url": API_URL, "press_url": PRESS_URL,
+            "year_url": YEAR_URL.format("<연도>"), "updated": raw["updated"],
             "fetched_at": raw.get("fetched_at", ""), "csirt": raw["csirt"],
             "csirt_url": "https://www.ransomware.live/csirt/KR", "stats_url": "https://www.ransomware.live/countrystats/KR",
-            "top_groups": raw["top_groups"],
+            "top_groups": raw["top_groups"], "source_counts": dict(counts),
+            "global_blank_country": raw.get("global_blank_country"), "global_total": raw.get("global_total"),
             "last_update": {k: last_update.get(k) for k in ("run_at", "previous_updated", "new_count", "removed_count", "changed_count", "pending_count")},
             "removed": list((last_update.get("removed") or {}).values()),
         },
@@ -204,60 +337,110 @@ def write_site():
     raw = load(p("data", "victims_raw.json"), None)
     if not raw:
         sys.exit("data/victims_raw.json 없음: 먼저 update 실행")
+    review = load(p("data", "reclass_review.json"), {})
     out = build(raw, load(p("data", "enrichment.json"), {}), load(p("data", "overrides.json"), {}),
-                load(p("data", "last_update.json"), {}))
+                load(p("data", "last_update.json"), {}), review)
     save(p("site", "data.json"), out, compact=True)
+    save(p("data", "reclass_candidates.json"), reclass_candidates(raw, review))
     pend = [r for r in out["victims"] if r["co"]["match_confidence"] == "pending" or r["co"]["stale"]]
-    print(f"site/data.json: {len(out['victims'])}건, 보강 대기 {len(pend)}건")
+    print(f"site/data.json: {len(out['victims'])}건 {out['meta']['source_counts']}, 보강 대기 {len(pend)}건, "
+          f"재분류 검토 대기 {len(reclass_candidates(raw, review))}건")
     return out
 
 
-def pending_records(raw, enrichment):
+def pending_records(raw, enrichment, review):
     out = []
-    for v in raw["victims"]:
+    for v in included_rows(raw, review):
         e = enrichment.get(v["key"])
         if e is None or e.get("_src_hash") != v["src_hash"]:
-            out.append({"key": v["key"], "name": v["name"], "group": v["group"], "discovered": v["discovered"],
-                        "sector": v["sector"], "website": v["website"],
-                        "description": (v.get("desc_full") or v["desc_short"])[:1500],
-                        "reason": "신규" if e is None else "설명 변경"})
+            rec = {"key": v["key"], "source": v["source"], "name": v["name"], "group": v["group"],
+                   "discovered": v["discovered"], "sector": v["sector"], "website": v["website"],
+                   "description": (v.get("desc_full") or v["desc_short"])[:1500],
+                   "reason": "신규" if e is None else "설명 변경"}
+            if v["source"] == "press":
+                rec["articles"] = v.get("articles", [])
+            if v["source"] == "reclass":
+                rec["orig_country"] = v.get("orig_country") or "(공란)"
+            out.append(rec)
     return out
 
 
 # ---------------------------------------------------------------- 명령
 def cmd_update(args):
+    prev = load(p("data", "victims_raw.json"), {"victims": [], "updated": ""})
+    this_year = dt.date.today().year
     if args[:1] == ["--offline"]:
         page = open(args[1], encoding="utf-8", errors="replace").read()
         api = json.load(open(args[2], encoding="utf-8"))
+        year_files = {int(m.group(1)): f for f in args[3:] for m in [re.search(r"victims_(\d{4})\.json$", f)] if m}
+        press_files = [f for f in args[3:] if "press" in f]
+        years = {y: json.load(open(f, encoding="utf-8")) for y, f in year_files.items()}
+        press = json.load(open(press_files[0], encoding="utf-8")) if press_files else None
     else:
         page, api = fetch(MAP_URL), json.loads(fetch(API_URL))
+        full = "--full" in args or "reclass_pool" not in prev
+        want = range(FIRST_YEAR, this_year + 1) if full else ([this_year - 1, this_year] if dt.date.today().month <= 2 else [this_year])
+        years = {y: json.loads(fetch(YEAR_URL.format(y))) for y in want}
+        press = json.loads(fetch(PRESS_URL))
     raw = merge_api(parse_page(page), api)
     if len(raw["victims"]) < 10:
         sys.exit(f"파싱 결과 {len(raw['victims'])}건: 원본 페이지 구조가 바뀐 것으로 보임. 갱신 중단")
     raw["fetched_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    prev = load(p("data", "victims_raw.json"), {"victims": [], "updated": ""})
-    prev_by = {v["key"]: v for v in prev["victims"]}
-    cur_by = {v["key"]: v for v in raw["victims"]}
-    label = lambda v: f"{v['discovered']} · {v['group']} · {v['name']}"
-    new = {k: label(v) for k, v in cur_by.items() if k not in prev_by} if prev_by else {}
+    # 재분류 후보: 다시 받은 연도는 교체, 나머지 연도는 이전 값 유지
+    pool = [v for v in prev.get("reclass_pool", []) if int(v["discovered"][:4] or 0) not in years]
+    year_rows = [r for y in years.values() for r in (y if isinstance(y, list) else [])]
+    pool += detect_reclass(year_rows)
+    raw["reclass_pool"] = sorted({v["key"]: v for v in pool}.values(), key=lambda v: v["discovered"], reverse=True)
+    if year_rows:
+        raw["global_total"] = sum(len(y) for y in years.values()) if len(years) > 2 else prev.get("global_total")
+        raw["global_blank_country"] = sum(1 for r in year_rows if not r.get("country")) if len(years) > 2 else prev.get("global_blank_country")
+    else:
+        raw["global_total"], raw["global_blank_country"] = prev.get("global_total"), prev.get("global_blank_country")
+    raw["press"] = normalize_press(press) if isinstance(press, list) else prev.get("press", [])
+
+    review = load(p("data", "reclass_review.json"), {})
+    label = lambda v: f"{v['discovered']} · {v['group'] or '그룹 미상'} · {v['name']}" + {"reclass": " (재분류)", "press": " (언론 보도)"}.get(v["source"], "")
+    cur_by = {v["key"]: v for v in included_rows(raw, review)}
+    prev_by = {v["key"]: v for v in included_rows(prev, review)} if prev["victims"] else {}
+    prev_sources = {"leak"} | ({"reclass"} if "reclass_pool" in prev else set()) | ({"press"} if "press" in prev else set())
+    new = {k: label(v) for k, v in cur_by.items() if k not in prev_by and v["source"] in prev_sources} if prev_by else {}
     removed = {k: label(v) for k, v in prev_by.items() if k not in cur_by}
     changed = {k: label(v) for k, v in cur_by.items() if k in prev_by and prev_by[k].get("src_hash") != v["src_hash"]}
 
     enrichment = load(p("data", "enrichment.json"), {})
-    pending = pending_records(raw, enrichment)
+    pending = pending_records(raw, enrichment, review)
     save(p("data", "victims_raw.json"), raw)
     save(p("data", "pending_enrich.json"), pending)
     summary = {"run_at": raw["fetched_at"], "source_updated": raw["updated"], "previous_updated": prev.get("updated", ""),
-               "total": len(raw["victims"]), "new_count": len(new), "removed_count": len(removed),
+               "total": len(cur_by), "new_count": len(new), "removed_count": len(removed),
                "changed_count": len(changed), "pending_count": len(pending),
                "new": new, "removed": removed, "changed": changed}
     save(p("data", "last_update.json"), summary)
     write_site()
     print(json.dumps({k: summary[k] for k in ("source_updated", "previous_updated", "total", "new_count", "removed_count", "changed_count", "pending_count")}, ensure_ascii=False))
     for k, title in (("new", "신규"), ("removed", "삭제"), ("changed", "설명 변경")):
-        for s in summary[k].values():
-            print(f"  [{title}] {s}")
+        for x in summary[k].values():
+            print(f"  [{title}] {x}")
+
+
+def cmd_review(args):
+    recs = load(args[0], None)
+    if not isinstance(recs, dict):
+        sys.exit("검토 결과 파일은 {key: {include: bool, note: str}} 형식이어야 함")
+    review = load(p("data", "reclass_review.json"), {})
+    for k, r in recs.items():
+        review[k] = {"include": bool(r.get("include")), "note": r.get("note", ""), "_name": r.get("_name", "")}
+    save(p("data", "reclass_review.json"), review)
+    raw = load(p("data", "victims_raw.json"), {"victims": []})
+    enrichment = load(p("data", "enrichment.json"), {})
+    pending = pending_records(raw, enrichment, review)
+    save(p("data", "pending_enrich.json"), pending)
+    lu = load(p("data", "last_update.json"), {})
+    lu["pending_count"] = len(pending)
+    save(p("data", "last_update.json"), lu)
+    print(f"검토 반영 {len(recs)}건")
+    write_site()
 
 
 def cmd_merge(args):
@@ -265,7 +448,8 @@ def cmd_merge(args):
     if not isinstance(recs, list):
         sys.exit("보강 결과 파일은 JSON 배열이어야 함")
     raw = load(p("data", "victims_raw.json"), {"victims": []})
-    by = {v["key"]: v for v in raw["victims"]}
+    review = load(p("data", "reclass_review.json"), {})
+    by = {v["key"]: v for v in included_rows(raw, review)}
     enrichment = load(p("data", "enrichment.json"), {})
     today = dt.date.today().isoformat()
     n = 0
@@ -279,15 +463,15 @@ def cmd_merge(args):
         enrichment[k] = entry
         n += 1
     save(p("data", "enrichment.json"), enrichment)
-    save(p("data", "pending_enrich.json"), pending_records(raw, enrichment))
+    save(p("data", "pending_enrich.json"), pending_records(raw, enrichment, review))
     lu = load(p("data", "last_update.json"), {})
-    lu["pending_count"] = len(pending_records(raw, enrichment))
+    lu["pending_count"] = len(pending_records(raw, enrichment, review))
     save(p("data", "last_update.json"), lu)
     print(f"보강 반영 {n}건")
     write_site()
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("update", "merge", "build"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("update", "review", "merge", "build"):
         sys.exit(__doc__)
-    {"update": cmd_update, "merge": cmd_merge, "build": lambda a: write_site()}[sys.argv[1]](sys.argv[2:])
+    {"update": cmd_update, "review": cmd_review, "merge": cmd_merge, "build": lambda a: write_site()}[sys.argv[1]](sys.argv[2:])

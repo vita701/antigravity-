@@ -4,12 +4,14 @@
 출력: `data/enrich_out.json` (JSON 배열) → `python3 scripts/rwlive_kr.py merge data/enrich_out.json`으로 반영
 
 입력 레코드는 ransomware.live 대한민국(KR) 피해 주장이다. 랜섬웨어 그룹의 주장이며 피해 사실은 검증되지 않았다.
-필드: key, name(게시명), group, discovered, sector, website, description(그룹 게시글 또는 ransomware.live 설명, "[AI generated]"는 ransomware.live의 AI 생성 설명), reason("신규" | "설명 변경").
+필드: key, source, name(게시명), group, discovered, sector, website, description, reason("신규" | "설명 변경").
+- source "leak"·"reclass": 랜섬웨어 그룹 유출 사이트 게시. description은 그룹 게시글 또는 ransomware.live 설명("[AI generated]"는 AI 생성 설명). reclass는 ransomware.live가 다른 국가(orig_country)로 분류했지만 한국 기업으로 판단해 포함한 건.
+- source "press": 언론에 보도된 국내 사이버 공격(유출 주장 아님). name은 기관명(영문·불어 표기일 수 있음), description은 ransomware.live의 기사 요약(불어·영어일 수 있음), articles에 기사 제목·URL. group은 대개 비어 있음. 랜섬웨어가 아닌 해킹 사고일 수 있으니 desc_ko에 사고 유형을 기사 내용대로 적는다.
 reason이 "설명 변경"이면 `data/enrichment.json`의 같은 key 항목을 참고해 기업정보는 유지하고 desc_ko만 새로 번역해도 된다.
 
 ## 레코드별 작업
 1. description을 자연스러운 한국어로 번역해 desc_ko에 넣는다. 의미 그대로, 600자 초과 시 핵심만 요약하고 끝에 "(요약)". "[AI generated]"로 시작하면 앞에 "[AI 생성 설명] ". "N/A"·빈 값이면 "". 개인 이름·개인 이메일·전화번호·계정·비밀번호는 제외.
-2. 게시명·웹사이트·설명으로 실제 기업을 식별한다. WebSearch(mode "standard")로 확인하고 레코드당 최대 2회. 웹사이트 도메인을 우선 근거로 삼고 이름만 비슷한 회사와 혼동하지 않는다. 마스킹된 이름("Company #1", "dg***kr" 등)은 검색하지 않고 식별 불가 처리.
+2. 게시명·웹사이트·설명으로 실제 기업을 식별한다. 널리 알려진 대기업·공공기관이 아니면 WebSearch(mode "standard")로 최소 1회 확인한다(레코드당 최대 2회). 확인에 쓴 URL은 sources에 넣는다. 웹사이트 도메인을 우선 근거로 삼고 이름만 비슷한 회사와 혼동하지 않는다. 마스킹된 이름("Company #1", "dg***kr" 등)은 검색하지 않고 식별 불가 처리.
 3. 확인되지 않은 값은 null. 매출·직원 수는 확인된 경우에만 기준연도와 함께.
 4. 한국 기업이 아닌 것으로 보이면 country_check에 한 문장으로 적는다.
 

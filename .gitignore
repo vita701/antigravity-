@@ -1,2 +1,3 @@
 data/enrich_out*.json
+data/review_out.json
 __pycache__/

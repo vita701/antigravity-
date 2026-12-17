@@ -1,8 +1,12 @@
 # 주간 갱신 절차 (예약 작업이 매주 월요일 실행)
 
+출처 3종: KOR 유출 주장(leak), 국가 재분류(reclass, 연도별 전체 데이터에서 한국 기업 검출), 언론 보도(press).
+`.kr` 도메인·한글 표기 건은 자동 포함, 'Korea/Seoul' 등 언급만 있는 건은 검토 후 포함.
+
 | 단계 | 명령·작업 | 실패 시 |
 |------|----------|--------|
 | 1. 원본 수집·비교 | `python3 scripts/rwlive_kr.py update` | 접속 차단·파싱 실패(10건 미만)면 이후 단계 중단, 원인 보고 |
+| 1-2. 재분류 후보 검토 | `data/reclass_candidates.json`이 비어 있지 않으면 건별로 한국 기업인지 판단해 `data/review_out.json`({key: {"include": true/false, "note": "근거"}}) 작성 → `python3 scripts/rwlive_kr.py review data/review_out.json` → `rm data/review_out.json` | 판단이 안 되면 include false + note에 사유. 국내 언급만 있는 해외 기업은 제외. KOR 목록에 이미 있는 같은 게시는 제외 |
 | 2. 보강 | `data/pending_enrich.json`이 비어 있지 않으면 `docs/enrich_brief.md`대로 `data/enrich_out.json` 작성 | 건별로 확인 안 되면 null + match_confidence "none" |
 | 3. 반영 | `python3 scripts/rwlive_kr.py merge data/enrich_out.json` 후 `rm data/enrich_out.json` | 보강 대기 건은 페이지에 '보강 대기'로 표시됨 |
 | 4. 페이지 재반영 | 아티팩트 `a5e8757a-9cd2-4162-9d8b-d19b1eb68b81`에 `site/index.html`, `site/data.json` 재게시 (같은 링크 유지) | 충돌이면 버전 다시 읽고 재시도 |

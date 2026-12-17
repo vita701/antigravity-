@@ -1,0 +1,157 @@
+{
+ "TkFERElDIEdBTUVTQHRoZWdlbnRsZW1lbg": {
+  "include": true,
+  "note": "서울 소재 게임사 나딕게임즈(엘소드 개발진 설립)로 판단",
+  "_name": "NADDIC GAMES"
+ },
+ "QUJMIEJpb0BldmVyZXN0": {
+  "include": true,
+  "note": "성남 소재 바이오 기업 에이비엘바이오. 국내 언론 보도로도 확인",
+  "_name": "ABL Bio"
+ },
+ "U2hlbndhbiBIb25neXVhbkBpbmNyYW5zb20": {
+  "include": false,
+  "note": "홍콩 증권사, 서울은 지점 소재지 언급",
+  "_name": "Shenwan Hongyuan"
+ },
+ "QW1lcmljYW4gQ291bmNpbCBvZiBFZHVjYXRpb25AaW5jcmFuc29t": {
+  "include": false,
+  "note": "미국 기관, 한국은 운영 국가 목록 언급",
+  "_name": "American Council of Education"
+ },
+ "WmVocmVuIGFuZCBBc3NvY2lhdGVzQHRoZWdlbnRsZW1lbg": {
+  "include": false,
+  "note": "미국 기업, 한국은 사업 국가 언급",
+  "_name": "Zehren and Associates"
+ },
+ "U3BvbnRpbmlAdGhlZ2VudGxlbWVu": {
+  "include": false,
+  "note": "이탈리아 기업, 한국은 진출 국가 언급",
+  "_name": "Spontini"
+ },
+ "QkVMRk9SQGluY3JhbnNvbQ": {
+  "include": false,
+  "note": "다국적 기업 싱가포르 법인, 한국은 국가 목록 언급",
+  "_name": "BELFOR"
+ },
+ "S0VCQGNvaW5iYXNlY2FydGVs": {
+  "include": false,
+  "note": "독일 자동화 기업(keb-automation.com), 설명의 한국외환은행은 오인",
+  "_name": "KEB"
+ },
+ "R0FMRUlOVEwuQ09NQGNsb3A": {
+  "include": false,
+  "note": "미국 부동산 개발사(송도 개발 언급)",
+  "_name": "GALEINTL.COM"
+ },
+ "UEhBIEJvZHkgU3lzdGVtc0BwbGF5": {
+  "include": true,
+  "note": "phakr.com(피에이치에이, 자동차 부품) 계열. 해외 법인일 가능성 있음",
+  "_name": "PHA Body Systems"
+ },
+ "Rm9yZW1vc3QgQXNzZXQgTWFuYWdlbWVudEBxaWxpbg": {
+  "include": true,
+  "note": "Qilin 2025-09 국내 자산운용사 연쇄 공개 건, 서울 소재로 기재",
+  "_name": "Foremost Asset Management"
+ },
+ "UGV0cmF2aWxsZSBBc3NldCBNYW5hZ2VtZW50QHFpbGlu": {
+  "include": true,
+  "note": "Qilin 2025-09 국내 자산운용사 연쇄 공개 건, 서울 소재로 기재",
+  "_name": "Petraville Asset Management"
+ },
+ "UFRSIEFzc2V0IE1hbmFnZW1lbnRAcWlsaW4": {
+  "include": true,
+  "note": "Qilin 2025-09 국내 자산운용사 연쇄 공개 건, 한국 소재로 기재",
+  "_name": "PTR Asset Management"
+ },
+ "RHJhZ29uZmx5IENPLiBMVEQgZHJhZ29uZmx5Z2FtZS5jb21AYmxhY2tuZXZhcw": {
+  "include": true,
+  "note": "서울 소재 게임사 드래곤플라이",
+  "_name": "Dragonfly CO. LTD dragonflygame.com"
+ },
+ "RVZFUlRFQ0ggSU5TVFJVTUVOVEFMIENPLiwgTFREQHNwYWNlYmVhcnM": {
+  "include": false,
+  "note": "대만 기업",
+  "_name": "EVERTECH INSTRUMENTAL CO., LTD"
+ },
+ "TmV4dCBUSUBmb2c": {
+  "include": false,
+  "note": "인도네시아 기업(하나금융 지원 언급)",
+  "_name": "Next TI"
+ },
+ "d3d3LmN1cnZjLmNvbUBFbERvcmFkbw": {
+  "include": true,
+  "note": "그룹 게시글 위치 태그가 서울. 기업 실체는 미확인",
+  "_name": "www.curvc.com"
+ },
+ "TGFnbyBHcm91cCBTcGFAcmFuc29taG91c2U": {
+  "include": false,
+  "note": "이탈리아 기업",
+  "_name": "Lago Group Spa"
+ },
+ "bWdmc291cmNpbmcuY29tQGJsYWNrYmFzdGE": {
+  "include": false,
+  "note": "베트남 등 다국적 소싱 기업",
+  "_name": "mgfsourcing.com"
+ },
+ "S3l1bmdDaGFuZ0B1bmRlcmdyb3VuZA": {
+  "include": false,
+  "note": "KOR 목록의 kc.co.kr(같은 그룹·같은 시기·같은 설명)과 동일 게시로 중복 제외",
+  "_name": "KyungChang"
+ },
+ "YXpkZWwuY29tQGJsYWNrYmFzdGE": {
+  "include": false,
+  "note": "미국 법인(한국 대기업 계열 언급)",
+  "_name": "azdel.com"
+ },
+ "UGFjaWZpYyBBbWVyaWNhbiBGaXNoIENvbXBhbnkgSW5jLkBpbmNyYW5zb20": {
+  "include": false,
+  "note": "미국 기업(창업자 한국 출신 언급)",
+  "_name": "Pacific American Fish Company Inc."
+ },
+ "QWlyIFNpbm8tRXVybyBBc3NvY2lhdGVzIFRyYXZlbCBQdGUuIEx0ZEBiaWFubGlhbg": {
+  "include": false,
+  "note": "싱가포르 여행사",
+  "_name": "Air Sino-Euro Associates Travel Pte. Ltd"
+ },
+ "S29yZWEgUGV0cm9sZXVtIEluZHVzdHJpZXMgQ29tcGFueUBub2VzY2FwZQ": {
+  "include": true,
+  "note": "한국석유공업(koreapetroleum.com)",
+  "_name": "Korea Petroleum Industries Company"
+ },
+ "S29yZWEgUGV0cm9sZXVtIEluZHVzdHJpYWwgQ28uIEx0ZEBub2VzY2FwZQ": {
+  "include": true,
+  "note": "한국석유공업(koreapetroleum.com), 같은 그룹의 재게시",
+  "_name": "Korea Petroleum Industrial Co. Ltd"
+ },
+ "U2VvdWwgU2VtaWNvbmR1Y3RvckBtZXRhZW5jcnlwdG9y": {
+  "include": true,
+  "note": "LED 제조사 서울반도체",
+  "_name": "Seoul Semiconductor"
+ },
+ "T1JJT05AYWxwaHY": {
+  "include": true,
+  "note": "서울 용산 소재 식품기업 오리온",
+  "_name": "ORION"
+ },
+ "QmV2YW4gR3JvdXBAbWVkdXNh": {
+  "include": false,
+  "note": "호주 기업(Busan Car Bodies는 호주 회사명)",
+  "_name": "Bevan Group"
+ },
+ "ci1wYWMuY29tQGxvY2tiaXQz": {
+  "include": false,
+  "note": "미국 기업",
+  "_name": "r-pac.com"
+ },
+ "RFNCSiBEQVRBIExFQUtAcm95YWw": {
+  "include": false,
+  "note": "중국 기업, 한국은 거래 국가 언급",
+  "_name": "DSBJ DATA LEAK"
+ },
+ "U2FlLWFAY3ViYQ": {
+  "include": true,
+  "note": "의류 제조사 세아상역",
+  "_name": "Sae-a"
+ }
+}

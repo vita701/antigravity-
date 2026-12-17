@@ -13,7 +13,8 @@
   "Tm92YSBTaW5zZWdAYXJjdXNtZWRpYQ",
   "d3d3LnNlYWVuZy5jb21AZEFuMG4",
   "cGVvcGxld2VsbC5jb21AZGFya3ZhdWx0",
-  "c3VhbmRjby5jb21AbWFkbGliZXJhdG9y"
+  "c3VhbmRjby5jb21AbWFkbGliZXJhdG9y",
+  "UEhBIEJvZHkgU3lzdGVtc0BwbGF5"
  ],
  "foreign_suspect_names": [
   "ONE.STORE / MORPHEUSONE",
@@ -28,7 +29,8 @@
   "Nova Sinseg",
   "www.seaeng.com",
   "peoplewell.com",
-  "suandco.com"
+  "suandco.com",
+  "PHA Body Systems"
  ],
  "co": {
   "Q0dOIEtvcmVhIEhvbGRpbmdzIENvLiwgTHRkLkBuaWdodHNwaXJl": {
@@ -105,6 +107,15 @@
    "sources": [
     "https://www.fnnews.com/news/202410311011090903"
    ]
+  },
+  "a2MuY28ua3JAdW5kZXJncm91bmQ": {
+   "_name": "kc.co.kr",
+   "name_ko": "경창산업(주)",
+   "name_en": "KyungChang Industrial Co., Ltd.",
+   "industry_ko": "자동차 부품 제조",
+   "auto_value_chain": true,
+   "match_confidence": "medium",
+   "match_note_ko": "같은 그룹(Underground)이 국가 공란으로 올린 'KyungChang' 게시물과 동일 사건으로 판단(매출 $650M 표기 일치). 도메인 kc.co.kr도 경창산업 계열로 보임."
   }
  }
 }
