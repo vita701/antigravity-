@@ -1,0 +1,12 @@
+# 주간 갱신 절차 (예약 작업이 매주 월요일 실행)
+
+| 단계 | 명령·작업 | 실패 시 |
+|------|----------|--------|
+| 1. 원본 수집·비교 | `python3 scripts/rwlive_kr.py update` | 접속 차단·파싱 실패(10건 미만)면 이후 단계 중단, 원인 보고 |
+| 2. 보강 | `data/pending_enrich.json`이 비어 있지 않으면 `docs/enrich_brief.md`대로 `data/enrich_out.json` 작성 | 건별로 확인 안 되면 null + match_confidence "none" |
+| 3. 반영 | `python3 scripts/rwlive_kr.py merge data/enrich_out.json` 후 `rm data/enrich_out.json` | 보강 대기 건은 페이지에 '보강 대기'로 표시됨 |
+| 4. 페이지 재반영 | 아티팩트 `a5e8757a-9cd2-4162-9d8b-d19b1eb68b81`에 `site/index.html`, `site/data.json` 재게시 (같은 링크 유지) | 충돌이면 버전 다시 읽고 재시도 |
+| 5. 저장 | `data/`, `site/` 커밋 후 브랜치 `claude/sleepy-ramanujan-jxruz4`에 푸시 | 네트워크 오류는 최대 4회 재시도 |
+| 6. 결과 보고 | 신규·삭제·설명 변경 건수와 목록, 식별 신뢰도 낮음·불가 신규 건, 자동차 밸류체인 신규 건, 페이지 링크 | — |
+
+변경이 없으면(신규·삭제·변경 0건, 보강 대기 0건) 4~5단계는 건너뛰지 않고 그대로 실행한다. 수집 시각이 페이지에 표시되므로 갱신 확인 기록이 남는다.

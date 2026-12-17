@@ -1,0 +1,2 @@
+data/enrich_out*.json
+__pycache__/

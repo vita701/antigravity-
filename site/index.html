@@ -84,7 +84,7 @@ select{flex:1 1 150px;max-width:220px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{font-size:12px;line-height:1;padding:5px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .chip.g{background:var(--blue-bg);color:#fff;border-color:transparent}
-.chip.av{border-color:var(--red);color:var(--red)}
+.chip.av{border-color:var(--red);color:var(--red)}.chip.nw{background:var(--red);color:#fff;border-color:transparent}.chip.c-pending{border-style:dashed;color:var(--mute)}
 .chip.c-high{border-color:var(--ok);color:var(--ok)}.chip.c-medium{border-color:var(--warn);color:var(--warn)}.chip.c-low,.chip.c-none{color:var(--mute)}
 .meta{font-size:13px;color:var(--mute)}
 .meta i{color:var(--ok);margin-right:3px}.meta .w i{color:var(--warn)}
@@ -182,6 +182,7 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
       <div class="row">
         <label class="chk"><input type="checkbox" id="f-auto"> 자동차·모빌리티 밸류체인만</label>
         <label class="chk"><input type="checkbox" id="f-intl"> 해외 기업 의심 제외</label>
+        <label class="chk"><input type="checkbox" id="f-new"> 최근 갱신 신규만</label>
         <select id="sort" aria-label="정렬">
           <option value="new">발견일 최신순</option><option value="old">발견일 오래된순</option><option value="name">기업명순</option><option value="group">그룹순</option>
         </select>
@@ -218,6 +219,7 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;color:var(--mute);m
       <p id="src-text">피해 주장 데이터: ransomware.live 대한민국 페이지(카드 목록·상위 그룹 차트)를 그대로 수집했고, 각 게시물의 전체 설명은 같은 사이트의 공개 API에서 보충했습니다.</p>
       <p>한글 번역과 기업정보(한글 상호, 업종, 소재지, 상장, 규모 등)는 공개 정보를 바탕으로 덧붙인 것이며, 기업별 식별 신뢰도와 근거를 함께 표시합니다. 신뢰도 '낮음·불가'는 실제 기업과 다를 수 있습니다.</p>
       <p id="src-links"></p>
+      <p id="removed" hidden></p>
     </div>
     <div>
       <h3>고지</h3>
@@ -245,7 +247,7 @@ const SECTOR={'Manufacturing':['제조','fa-industry'],'Technology':['기술·IT
 'Education':['교육','fa-graduation-cap'],'Energy & Utilities':['에너지·유틸리티','fa-bolt'],'Retail & E-Commerce':['유통·전자상거래','fa-store'],
 'Other':['기타','fa-ellipsis'],'Government & Defense':['정부·국방','fa-landmark'],'Agriculture and Food Production':['농업·식품','fa-seedling'],'Not Found':['미분류','fa-question-circle']};
 const sk=s=>(SECTOR[s]||[s||'미분류','fa-question-circle']);
-const CONF={high:'높음',medium:'보통',low:'낮음',none:'식별 불가'};
+const CONF={high:'높음',medium:'보통',low:'낮음',none:'식별 불가',pending:'보강 대기'};
 const ICONS=[
  ['website','fas fa-globe-americas','웹사이트 확인','웹사이트 정보 없음'],
  ['infostealer','fas fa-user-secret','인포스틸러 감염 데이터 있음','인포스틸러 정보 없음'],
@@ -266,7 +268,8 @@ const isIntl=v=>!!v.co.foreign_suspect;
 /* ---------- 개요 ---------- */
 function overview(){
   const m=D.meta,snapDate=(m.updated||'').slice(0,10)||ymd(today);
-  $('snap').innerHTML=`원본 <a href="${esc(m.source_url)}">ransomware.live/map/KOR</a> · 스냅샷 ${esc(m.updated||snapDate)}`;
+  const lu=m.last_update||{};
+  $('snap').innerHTML=`원본 <a href="${esc(m.source_url)}">ransomware.live/map/KOR</a> · 원본 기준 ${esc(m.updated||snapDate)}${m.fetched_at?` · 수집 ${esc(m.fetched_at)}`:''}${lu.new_count?` · 직전 갱신 대비 신규 <b>${num(lu.new_count)}</b>건`:''}`;
   const y=c=>V.filter(v=>v.discovered.startsWith(c)).length;
   const y26=y('2026'),y25=y('2025');
   const last30=V.filter(v=>(parseD(snapDate)-parseD(v.discovered))/864e5<=30).length;
@@ -342,7 +345,7 @@ function breakdown(){
   const yc={};V.forEach(v=>{const y=v.discovered.slice(0,4);yc[y]=(yc[y]||0)+1});
   bars('b-year',Object.entries(yc).sort().map(([k,n])=>[k+'년',n,k]),'',r=>{resetSelects();$('f-year').value=r[2];state.month=''});
   const cc={};V.forEach(v=>cc[v.co.match_confidence]=(cc[v.co.match_confidence]||0)+1);
-  bars('b-conf',['high','medium','low','none'].filter(k=>cc[k]).map(k=>[CONF[k],cc[k],k]),r=>r[2]==='high'?'':'g',r=>{resetSelects();$('f-conf').value=r[2];state.month=''});
+  bars('b-conf',['high','medium','low','none','pending'].filter(k=>cc[k]).map(k=>[CONF[k],cc[k],k]),r=>r[2]==='high'?'':'g',r=>{resetSelects();$('f-conf').value=r[2];state.month=''});
   const t0=D.meta.top_groups[0]||{group:'',count:0},tn=slugToName[t0.group.toLowerCase()]||t0.group;
   const sep=V.filter(v=>v.group===tn&&v.discovered.startsWith('2025-09')).length;
   $('bk-title').textContent=`${tn} 한 그룹이 전체의 ${Math.round(t0.count/V.length*100)}%`;
@@ -359,12 +362,12 @@ function fillSelects(){
   opt('f-sector','섹터 전체',Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([s,n])=>[s,`${sk(s)[0]} (${n})`]));
   const yc={};V.forEach(v=>{const y=v.discovered.slice(0,4);yc[y]=(yc[y]||0)+1});
   opt('f-year','연도 전체',Object.entries(yc).sort().reverse().map(([y,n])=>[y,`${y}년 (${n})`]));
-  opt('f-conf','식별 신뢰도 전체',['high','medium','low','none'].map(k=>[k,CONF[k]]));
+  opt('f-conf','식별 신뢰도 전체',['high','medium','low','none','pending'].filter(k=>V.some(v=>v.co.match_confidence===k)).map(k=>[k,CONF[k]]));
 }
-function resetSelects(){['q','f-group','f-sector','f-year','f-conf'].forEach(i=>$(i).value='');$('f-auto').checked=false;$('f-intl').checked=false;}
+function resetSelects(){['q','f-group','f-sector','f-year','f-conf'].forEach(i=>$(i).value='');$('f-auto').checked=false;$('f-intl').checked=false;$('f-new').checked=false;}
 function filtered(){
-  const q=$('q').value.trim().toLowerCase(),g=$('f-group').value,s=$('f-sector').value,y=$('f-year').value,c=$('f-conf').value,au=$('f-auto').checked,ni=$('f-intl').checked;
-  let r=V.filter(v=>(!g||v.group===g)&&(!s||v.sector===s)&&(!y||v.discovered.startsWith(y))&&(!c||v.co.match_confidence===c)&&(!au||v.co.auto_value_chain)&&(!ni||!isIntl(v))&&(!state.month||v.discovered.startsWith(state.month)));
+  const q=$('q').value.trim().toLowerCase(),g=$('f-group').value,s=$('f-sector').value,y=$('f-year').value,c=$('f-conf').value,au=$('f-auto').checked,ni=$('f-intl').checked,nw=$('f-new').checked;
+  let r=V.filter(v=>(!g||v.group===g)&&(!s||v.sector===s)&&(!y||v.discovered.startsWith(y))&&(!c||v.co.match_confidence===c)&&(!au||v.co.auto_value_chain)&&(!ni||!isIntl(v))&&(!nw||v.is_new)&&(!state.month||v.discovered.startsWith(state.month)));
   if(q)r=r.filter(v=>[v.name,v.group,v.website,v.co.name_ko,v.co.name_en,v.co.industry_ko,v.co.business_ko,v.co.desc_ko,v.desc_ko,v.co.corp_group,v.co.hq_ko,sk(v.sector)[0],v.desc_full].join(' ').toLowerCase().includes(q));
   const so=$('sort').value;
   r.sort(so==='old'?(a,b)=>a.discovered.localeCompare(b.discovered)||a.id-b.id:so==='name'?(a,b)=>dispName(a).localeCompare(dispName(b),'ko'):so==='group'?(a,b)=>a.group.localeCompare(b.group)||b.discovered.localeCompare(a.discovered):(a,b)=>b.discovered.localeCompare(a.discovered)||a.id-b.id);
@@ -380,7 +383,7 @@ function card(v){
    <span class="mono" aria-hidden="true">${esc(n.replace(/^\(주\)|^주식회사\s*/,'').trim().charAt(0).toUpperCase())}</span>
    <span class="cb">
     <span class="nm">${esc(n)}</span>${showOrig?`<span class="orig">게시명: ${esc(v.name)}</span>`:''}
-    <span class="chips"><span class="chip g">${esc(v.group)}</span><span class="chip">${esc(sk(v.sector)[0])}</span>${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span>${isIntl(v)?'<span class="chip c-medium">해외 의심</span>':''}</span>
+    <span class="chips">${v.is_new?'<span class="chip nw">신규</span>':''}<span class="chip g">${esc(v.group)}</span><span class="chip">${esc(sk(v.sector)[0])}</span>${co.auto_value_chain?'<span class="chip av">자동차 밸류체인</span>':''}<span class="chip c-${esc(co.match_confidence)}">식별 ${esc(CONF[co.match_confidence]||'')}</span>${isIntl(v)?'<span class="chip c-medium">해외 의심</span>':''}${co.stale?'<span class="chip c-medium">설명 변경·번역 재확인</span>':''}</span>
     <span class="meta"><i class="fa-solid fa-calendar-days"></i>발견 ${esc(v.discovered)} (${ago(v.discovered)})${v.attack_est?` <span class="w">· <i class="fa-solid fa-triangle-exclamation"></i>공격 추정 ${esc(v.attack_est)}</span>`:''}</span>
     <span class="desc">${esc(typeof co.desc_ko==='string'?co.desc_ko:v.desc_short)}</span>
     ${bits?`<span class="co">${bits}</span>`:''}
@@ -439,7 +442,7 @@ async function copyList(){
 
 /* ---------- 시작 ---------- */
 function bind(){
-  ['q','f-group','f-sector','f-year','f-conf','f-auto','f-intl','sort'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',render));
+  ['q','f-group','f-sector','f-year','f-conf','f-auto','f-intl','f-new','sort'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',render));
   $('reset').addEventListener('click',()=>{resetSelects();state.month='';render()});
   $('v-card').addEventListener('click',()=>{view='card';$('v-card').setAttribute('aria-pressed','true');$('v-table').setAttribute('aria-pressed','false');render()});
   $('v-table').addEventListener('click',()=>{view='table';$('v-table').setAttribute('aria-pressed','true');$('v-card').setAttribute('aria-pressed','false');render()});
@@ -459,6 +462,7 @@ async function load(){
 }
 bind();
 load().then(d=>{D=d;V=d.victims;V.forEach(v=>byId.set(v.id,v));
+  if(d.meta.removed&&d.meta.removed.length){const r=$('removed');r.hidden=false;r.textContent=`직전 갱신 이후 원본에서 삭제된 피해 주장 ${d.meta.removed.length}건: `+d.meta.removed.join(' / ');}
   $('src-links').innerHTML=`<a href="${esc(d.meta.source_url)}">원본 페이지</a> · <a href="${esc(d.meta.api_url)}">원본 API</a> · <a href="${esc(d.meta.csirt_url)}">국내 CSIRT/CERT ${esc(d.meta.csirt)}</a> · <a href="${esc(d.meta.stats_url)}">국가 통계</a>`;
   overview();breakdown();fillSelects();render();drawChart();
 }).catch(e=>{$('count').textContent='데이터를 불러오지 못했습니다: '+e.message});
