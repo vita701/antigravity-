@@ -1,0 +1,21 @@
+{
+  "_comment": "자동 보강 결과 검수 후 수동 수정. build_data.py가 co 필드에 덮어씀. foreign_suspect = 한국 기업이 아닌데 KR로 분류된 것으로 의심되는 건",
+  "foreign_suspect": [1, 11, 23, 47, 80, 100, 112, 146, 152, 158, 159, 160, 162],
+  "co": {
+    "7":   {"size_ko": "외국계(국내 법인)", "country_check": null, "match_note_ko": "웹사이트 cgnkr.com으로 식별. 중국 CGN 계열의 한국 법인(국내 사업장)."},
+    "21":  {"listing": "KOSPI 017370"},
+    "52":  {"size_ko": "중견기업"},
+    "59":  {"size_ko": "외국계(국내 법인)", "country_check": null},
+    "66":  {"country_check": null, "match_note_ko": "nexon.com으로 식별. 상장 모회사는 일본(도쿄증권거래소)이며 국내 법인은 넥슨코리아."},
+    "88":  {"size_ko": "외국계(국내 법인)", "country_check": null, "match_note_ko": "게시명상 독일 Serviceplan Group의 한국 지사."},
+    "107": {"name_ko": "(주)네패스"},
+    "117": {"size_ko": "대기업"},
+    "120": {"listing": "KOSDAQ 054930", "sources": ["https://stockanalysis.com/quote/kosdaq/054930/company/"]},
+    "128": {"auto_value_chain": false},
+    "135": {"auto_value_chain": false, "match_note_ko": "게시명은 화천기계로 보이나 원본 웹사이트 필드가 삼화콘덴서(samwha.co.kr)로 잘못 들어가 있어 특정 불가.", "company_key": null},
+    "143": {"auto_value_chain": false},
+    "147": {"listing": "KOSDAQ 065350"},
+    "6":   {"sources": ["https://www.seoulexchange.kr/stocks/케이씨씨정보통신-2871/"]},
+    "10":  {"sources": ["https://www.fnnews.com/news/202410311011090903"]}
+  }
+}
