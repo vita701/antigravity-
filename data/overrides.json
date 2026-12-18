@@ -116,6 +116,32 @@
    "auto_value_chain": true,
    "match_confidence": "medium",
    "match_note_ko": "같은 그룹(Underground)이 국가 공란으로 올린 'KyungChang' 게시물과 동일 사건으로 판단(매출 $650M 표기 일치). 도메인 kc.co.kr도 경창산업 계열로 보임."
+  },
+  "VGFla3dhbmcgTmV0d29ya0BldmVyZXN0": {
+   "_name": "Taekwang Network",
+   "name_ko": "태광네트웍정보",
+   "industry_ko": "네트워크 통합·정보보안",
+   "homepage": "https://tkni.co.kr",
+   "company_key": "tkni.co.kr",
+   "match_confidence": "medium",
+   "match_note_ko": "데일리시큐 2026-10-17 보도가 Everest 게시 피해 기업을 국내 네트워크 통합·정보보안 기업 태광네트웍정보로 명시(263GB 탈취 주장, 75개 기관·기업 관련 자료 노출 우려).",
+   "sources": [
+    "https://www.dailysecu.com/news/articleView.html?idxno=208916"
+   ]
+  },
+  "S09SRUFOQUlSQ05ELkNPTUBjbG9w": {
+   "_name": "KOREANAIRCND.COM",
+   "name_ko": "(주)케이씨앤디서비스 (대한항공씨앤디서비스, KC&D)",
+   "name_en": "KC&D Service (Korean Air C&D Service)",
+   "industry_ko": "항공 기내식·기내 판매",
+   "corp_group": "한앤컴퍼니 (2020년 대한항공에서 분리 매각)",
+   "company_key": "koreanaircnd.com",
+   "match_confidence": "high",
+   "match_note_ko": "Clop 게시 도메인 koreanaircnd.com과 데일리시큐 2025-11-22 보도 일치. 2025-12-29 대한항공이 KC&D 해킹으로 서버에 남아 있던 임직원 개인정보 약 3만 건 유출을 공지.",
+   "sources": [
+    "https://www.dailysecu.com/news/articleView.html?idxno=202639",
+    "https://www.news1.kr/amp/industry/general-industry/6021965"
+   ]
   }
  }
 }

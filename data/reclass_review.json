@@ -153,5 +153,10 @@
   "include": true,
   "note": "의류 제조사 세아상역",
   "_name": "Sae-a"
+ },
+ "QWNjdXZlckBldmVyZXN0": {
+  "include": true,
+  "note": "원본 국가 공란. 데일리시큐 2026-11-21 보도: 국내 이동통신 계측장비 기업 LIG아큐버의 글로벌 브랜드 Accuver(accuver.com). 국내 본사 피해인지 해외 법인 피해인지는 미확인",
+  "_name": "Accuver"
  }
 }

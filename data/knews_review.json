@@ -1,0 +1,1825 @@
+{
+ "ds210294": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "VMware Tools 인증 우회 취약점, 랜섬웨어 공격에도 악용…가상머신 보안 주의"
+ },
+ "ds210263": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "피해 기업 실명 없음(메타인크립터 지목 3곳 분석)",
+  "_title": "[이슈체크] 랜섬웨어 조직 메타인크립터가 지목한 국내 기업 3곳, 다우오피스 이용 정황…11월 해킹 사건과 연관성 조사 필요"
+ },
+ "ds210250": {
+  "include": true,
+  "victim": "",
+  "same_as": "p658fffdbc5f48148",
+  "group": "",
+  "website": "",
+  "note": "제주도시가스 보도",
+  "_title": "제주도시가스 랜섬웨어 공격 피해…고객 개인정보·자동이체 계좌정보 유출 가능성"
+ },
+ "ds210247": {
+  "include": true,
+  "victim": "",
+  "same_as": [
+   "SGFuc3NhayBDby4sIEx0ZC5AbWV0YWVuY3J5cHRvcg",
+   "SUNPTUVSIFRlY2hub2xvZ3kgQ28uLCBMdGQuQG1ldGFlbmNyeXB0b3I",
+   "U0hJTldPTyBFTkcgQ08uLCBMVEQuQG1ldGFlbmNyeXB0b3I",
+   "RG9vd29uLkNvLiwgTHRkLkBtZXRhZW5jcnlwdG9y",
+   "S0NDIEluZm9ybWF0aW9uICYgQ29tbXVuaWNhdGlvbkBtZXRhZW5jcnlwdG9y"
+  ],
+  "group": "",
+  "website": "",
+  "note": "메타인크립터 2026-12-14 국내 5곳 게시 보도",
+  "_title": "[긴급] 랜섬웨어 조직 메타인크립터, 보안기업 한싹·KCC정보통신 등 국내 기업 5곳 해킹 주장"
+ },
+ "ds210233": {
+  "include": true,
+  "victim": "",
+  "same_as": "p85ea7082dc0eb118",
+  "group": "",
+  "website": "",
+  "note": "본아이에프 보도",
+  "_title": "‘본죽·본도시락’ 운영사 본아이에프, 랜섬웨어 공격 정황...주문·결제 시스템 장애"
+ },
+ "ds210218": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "누리랩, ‘미노스 클라우드 매니저’ 출시…데이터 탈취형 랜섬웨어 대응 강화"
+ },
+ "ds210215": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "피해 기업 실명 없음(국내 제약기업)",
+  "_title": "[긴급] MS ‘NemesIIS’ 악용 전 세계 3,395대 서버 피해…한국 제약기업 기밀자료 유출 정황도"
+ },
+ "ds210167": {
+  "include": true,
+  "victim": "",
+  "same_as": [
+   "R25zb2Z0IENvLiwgTHRkLkBtZXRhZW5jcnlwdG9y",
+   "U00gSW5mb3JtYXRpb24gQ28uLCBMdGQuQG1ldGFlbmNyeXB0b3I"
+  ],
+  "group": "",
+  "website": "",
+  "note": "본문에 Gnsoft·SM Information 명시",
+  "_title": "랜섬웨어 조직 메타인크립터, 국내 기업 2곳 해킹 주장…총 100만 달러 요구"
+ },
+ "ds210159": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "MS 웹서버 대규모 해킹…3,247대 침해 확인, 랜섬웨어 공격까지 확산"
+ },
+ "ds210126": {
+  "include": true,
+  "victim": "",
+  "same_as": "p3bbdc2b19aa2614c",
+  "group": "",
+  "website": "",
+  "note": "점포라인 보도",
+  "_title": "점포라인 랜섬웨어 공격 추정, 회원·공인중개사 개인정보 유출 가능성"
+ },
+ "ds210115": {
+  "include": true,
+  "victim": "루치노바(Lucinova)",
+  "same_as": "",
+  "group": "Gunra",
+  "website": "",
+  "note": "현대코퍼레이션 자동차 부품 자회사. ransomware.live 목록에 없음",
+  "_title": "랜섬웨어 조직 ‘건라’, 현대코퍼레이션 자회사 루치노바 해킹 주장…1TB 탈취 위협"
+ },
+ "ds210085": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "복수·익명 기관(병·의원 136곳)",
+  "_title": "국내 병·의원 등 136곳 해킹 침입 확인…‘나이트스파이어’ 랜섬웨어 공격 확산, 일부 병원 휴진까지"
+ },
+ "ds210078": {
+  "include": true,
+  "victim": "",
+  "same_as": "U1VOR1dPT0B0aGVnZW50bGVtZW4",
+  "group": "",
+  "website": "",
+  "note": "본문에 성우(SUNGWOO) 명시, 12-07 게시",
+  "_title": "랜섬웨어 조직 ‘더 젠틀맨’, 코스닥 상장 이차전지 부품기업 해킹 주장...관계기관 조사 필요"
+ },
+ "ds210065": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "육상 업무망 뚫고 운항 중인 선박 멈춘다...싸이터, 2027 해양 사이버 위협 백서 발간"
+ },
+ "ds210018": {
+  "include": true,
+  "victim": "",
+  "same_as": "p032cef21f36dd730",
+  "group": "",
+  "website": "",
+  "note": "LG에너지솔루션 2026-12 공격 후속 보도",
+  "_title": "[이슈] LG에너지솔루션, 9일 만에 또 해킹…전 세계 배터리 생산시설 멈췄다"
+ },
+ "ds209889": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "연말 쇼핑 시즌 노리는 해커들…AI 활용해 2주 걸릴 공격 10시간 만에 수행"
+ },
+ "ds209775": {
+  "include": true,
+  "victim": "",
+  "same_as": "p28d1539c07a90541",
+  "group": "",
+  "website": "",
+  "note": "팸텍·자회사 티아이에스 같은 사고",
+  "_title": "코스닥 상장사 팸텍, 랜섬웨어 공격 당해…주주·임직원 개인정보 유출 KISA 신고"
+ },
+ "ds209764": {
+  "include": true,
+  "victim": "",
+  "same_as": "TkFERElDIEdBTUVTQHRoZWdlbnRsZW1lbg",
+  "group": "",
+  "website": "",
+  "note": "나딕게임즈 게시 보도",
+  "_title": "랜섬웨어 조직 ‘더 젠틀맨’, 국내 게임 개발사 나딕게임즈 해킹 주장…정보유출 여부 주목"
+ },
+ "ds209763": {
+  "include": true,
+  "victim": "",
+  "same_as": "S29oIFlvdW5nIFRlY2hub2xvZ3lAZXZlcmVzdA",
+  "group": "",
+  "website": "",
+  "note": "고영테크놀러지 게시 보도",
+  "_title": "랜섬웨어 조직 에베레스트, 코스닥 상장사 \"고영테크놀러지 해킹\" 주장…28일 데이터 공개 예고"
+ },
+ "ds209719": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“개인정보 유출됐습니다” 개인정보위 사칭 악성메일 유포…해킹 피해 불안감 악용 주의"
+ },
+ "ds209715": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "한국 노리는 랜섬웨어 조직 11개→24개…다크웹에 공개된 국내 피해 주장 2.4배 급증"
+ },
+ "ds209659": {
+  "include": true,
+  "victim": "",
+  "same_as": "U2Ftc3VuZyBHcm91cDogMVRCIERhdGEgQnJlYWNoIGZyb20gUmFuc29td2FyZSBBdHRhY2tASFlGTE9DSw",
+  "group": "",
+  "website": "",
+  "note": "하이플록 삼성그룹 게시 보도",
+  "_title": "[이슈] 랜섬웨어 조직 '하이플록' \"삼성그룹, 1TB 탈취·내부 시스템 암호화\" 주장...최근 반복적으로 보안이슈 발생하는 삼성"
+ },
+ "ds209646": {
+  "include": true,
+  "victim": "",
+  "same_as": "QUJMIEJpb0BldmVyZXN0",
+  "group": "",
+  "website": "",
+  "note": "에이비엘바이오 게시 보도",
+  "_title": "[단독] 랜섬웨어 조직 에베레스트, 에이비엘바이오 해킹 주장…실제 유출 여부 조사해야"
+ },
+ "ds209645": {
+  "include": true,
+  "victim": "",
+  "same_as": "QWNjdXZlckBldmVyZXN0",
+  "group": "",
+  "website": "",
+  "note": "Accuver(LIG아큐버 해외 브랜드) 게시 보도 — 원본 국가 공란이라 재분류로 포함",
+  "_title": "LIG아큐버 해외 브랜드 ‘Accuver’, 랜섬웨어 조직 에베레스트 해킹 당한 기업 명단에 등장"
+ },
+ "ds209534": {
+  "include": true,
+  "victim": "",
+  "same_as": "U2Ftc3VuZyBFbGVjdHJvbmljcyBDby4sIEx0ZC5ATjBu",
+  "group": "",
+  "website": "",
+  "note": "삼성전자 N0n 게시 보도",
+  "_title": "삼성전자, 랜섬웨어 조직 ‘N0n’ 해킹 사이트에 등장…스마트TV 광고 데이터 탈취 주장...삼성 측 \"북미 제3자 벤더 보안 사고...조사 진행중\""
+ },
+ "ds209464": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "구글 클라우드 “2027년 AI 해킹 가속…에이전트의 권한·판단 이력까지 관리해야”"
+ },
+ "ds209395": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "피해 기업 실명 미확인(N0n Company #142)",
+  "_title": "랜섬웨어 조직 N0n, 한국 스마트TV 광고 데이터 관련 기업 해킹 주장"
+ },
+ "ds209379": {
+  "include": true,
+  "victim": "",
+  "same_as": [
+   "RGFlYWggRSZDQG1ldGFlbmNyeXB0b3I",
+   "REFFV09OIENoZW1pY2FsQG1ldGFlbmNyeXB0b3I",
+   "V29vc2hpbiBTeXN0ZW1zQG1ldGFlbmNyeXB0b3I",
+   "SHl1bmRhaSBFJkNAbWV0YWVuY3J5cHRvcg"
+  ],
+  "group": "",
+  "website": "",
+  "note": "메타인크립터 2026-11-07 국내 4곳 게시 보도",
+  "_title": "[단독] 랜섬웨어 조직 메타인크립터, 현대건설·우신시스템 등 한국 기업 4곳 데이터 탈취 주장...조사 필요"
+ },
+ "ds209370": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[AIS 2026] “공격은 발생해도 업무는 멈추지 않아야”…에브리존이 제시한 랜섬웨어 방어 전략"
+ },
+ "ds209331": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "복수·익명 기관(의료기관 5곳)",
+  "_title": "[단독] 국내 의료기관 5곳 겨냥한 랜섬웨어 협박 정황…약 90TB 탈취 주장, 실제 피해 확인 필요"
+ },
+ "ds209179": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "AI 활용 신종 해킹도구 ‘NIK C2’ 발견…탈취정보 실시간 분석에 랜섬웨어 기능까지"
+ },
+ "ds209168": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "랜섬웨어 조직 아닌 개인 해커(hize_hacker) 분석",
+  "_title": "한국 기업 노린 해커 ‘hize_hacker’ 정체 드러나…병원·제약사·대부업체 해킹 정황"
+ },
+ "ds209146": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "AI 활용 신종 랜섬웨어 조직 ‘n0n’, 14개국 23개 조직 공격 정황…몸값 요구액 4천억원 육박"
+ },
+ "ds209041": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[정보보안 연재소설-로그아웃되지 않는 밤] 제56화 '랜섬웨어 감염'"
+ },
+ "ds208969": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[정보보안 연재소설-로그아웃되지 않는 밤] 제55화 '랜섬웨어 감염'"
+ },
+ "ds208948": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "국내 최대 인공지능 보안 컨퍼런스 AIS 2026 개최...11월 3일, 최근 금융사 연쇄 해킹 분석 및 AI 기반 공격과 대응 방안 공유"
+ },
+ "ds208916": {
+  "include": true,
+  "victim": "",
+  "same_as": "VGFla3dhbmcgTmV0d29ya0BldmVyZXN0",
+  "group": "",
+  "website": "",
+  "note": "본문에 태광네트웍정보 명시, Everest 10-17 게시",
+  "_title": "[단독] 에베레스트 랜섬웨어 조직, 국내 네트워크 보안기업 263GB 데이터 탈취 주장…75개 기관·기업 관련 자료 노출 우려"
+ },
+ "ds208793": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "의료기관 사이버사고 10건 중 9건 랜섬웨어…진료 중단·환자안전 위협 현실화"
+ },
+ "ds208600": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 공격에 악용된 팀시티 취약점…빌드 서버 점검 시급"
+ },
+ "ds208516": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "브이엠웨어 vCenter 치명적 RCE 실제 악용…ESXi 랜섬웨어 공격까지 확인"
+ },
+ "ds208416": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[KCSCON 2026] 스텔스몰 서승우 매니저 “다크웹에 노출된 계정이 랜섬웨어 침해의 출발점 될 수 있어”"
+ },
+ "ds208372": {
+  "include": true,
+  "victim": "",
+  "same_as": "p33152d1a4d94bd9e",
+  "group": "",
+  "website": "",
+  "note": "고진모터스 보도",
+  "_title": "[단독] 고진모터스 랜섬웨어 감염·외부 불법 접근 확인…고객 개인정보 유출 가능성 조사"
+ },
+ "ds208284": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[긴급] 랜섬웨어 ‘The Gentlemen’ 연계 서버서 AI 활용 C2 개발 정황 포착"
+ },
+ "ds208143": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "보안기업 동향 발표",
+  "_title": "SK쉴더스 “랜섬웨어, 취약점·계정 노린 공통 인프라 공격 확산”"
+ },
+ "ds208050": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중국 연계 해커, 신종 랜섬웨어 ‘StormEncryptor’ 공격…패치 전 서버 노린다"
+ },
+ "ds208025": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "VPN 뚫고 EDR 무력화…급성장한 ‘더 젠틀맨’ 랜섬웨어 조직"
+ },
+ "ds208010": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[긴급] 한-미 수사기관, ‘Gunra 랜섬웨어’ 공동 경보…VPN 뚫고 AD·VDI 장악 후 백업까지 파괴"
+ },
+ "ds208009": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 피해 신고 76.8% 급증…KISA, 예방 넘어 ‘대응·복구’ 체계 강화"
+ },
+ "ds207987": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[보안칼럼] 동남아 대형 국영 기업의 예견된 랜섬웨어 공격 피해에서 배울 점"
+ },
+ "ds207938": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "윈도우 기본 기능과 프린터 노린 신종 랜섬웨어 공격 주의보"
+ },
+ "ds207934": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[블랙햇 USA 2026] “AI 에이전트, 랜섬웨어로 판단하고도 파일 암호화·삭제 실행”"
+ },
+ "ds207922": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[블랙햇 USA 2026] 미국 사이버 대응, 방어 넘어 공격 인프라 해체·군사작전 통합으로"
+ },
+ "ds207881": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "상반기 사이버 침해사고 1,236건…DDoS 56.7%·랜섬웨어 76.8% 급증"
+ },
+ "ds207779": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 조직 클롭, 제조, 자동차, 항공우주 분야 설계도면 탈취 노린 사이버공격 시작"
+ },
+ "ds207727": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "'더 젠틀맨' 랜섬웨어, 전용 백도어와 C 기반 변종으로 공격 확장"
+ },
+ "ds207495": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "AI가 실패 원인 분석해 공격 방법 스스로 수정...첫 자율형 랜섬웨어 ‘제이드퍼퍼’ 포착"
+ },
+ "ds207441": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "VPN부터 원격관리도구까지 악용…아누비스 랜섬웨어 공격 방식 진화"
+ },
+ "ds207417": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "마에스트로 포렌식, 맥 포렌식 세미나 개최…“LotL·파일리스 공격까지 추적”"
+ },
+ "ds207322": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "메모리에서 움직이는 ‘미스틱’ 백도어 등장…콩튜크·킬린 랜섬웨어 연결 정황"
+ },
+ "ds207267": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "인터폴 “아태지역 랜섬웨어 공격 13만5000건”…딥페이크 사기도 산업화"
+ },
+ "ds207192": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "드래곤포스 랜섬웨어 조직, 정상 팀즈 트래픽처럼 위장해 공격"
+ },
+ "ds207138": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "더 젠틀맨 랜섬웨어, 478곳 해킹 주장…웜처럼 확산되는 RaaS 위협 심각"
+ },
+ "ds207102": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "체크포인트 VPN 제로데이 악용 확인…킬린 랜섬웨어 조직 연계 정황"
+ },
+ "ds207050": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "카스퍼스키, 2025년 랜섬웨어 동향 보고서 발표...'비암호화’ 기반 협박 공격 증가"
+ },
+ "ds206980": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "포티넷 “국내 기업 82%, 최근 1년 사이 보안 침해 경험”"
+ },
+ "ds206853": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "버라이존 침해조사 보고서 2026 “침해 31%가 취약점 악용으로 시작”...패치 지연 노린 공격 급증"
+ },
+ "ds206755": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "개인정보 유출 신고 45.6% 증가…해킹 유출 급증에 과징금 1,677억 원 부과"
+ },
+ "ds206728": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“중소·중견기업 침해 대응 평균 106일”…랜섬웨어·정보유출 피해 집중, 제조업 피해 비중 47.4%"
+ },
+ "ds206684": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 몸값 지불률 하락세에 내부자 매수로 방향 튼 공격자들"
+ },
+ "ds206390": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“양자내성 암호 내세운 랜섬웨어 등장”…카이버, 윈도우·VMware 서버 동시 공격"
+ },
+ "ds206143": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중국 연계 해킹조직 ‘스톰-1175’, 취약점 공개 전 선제 공격…랜섬웨어 수 시간 내 확산"
+ },
+ "ds206124": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "커널 흔든 랜섬웨어 공격… 킬린·워락, EDR 차단 정황 포착"
+ },
+ "ds205842": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "오픈 디렉터리 하나가 드러낸 비스트 랜섬웨어의 전 과정…정찰부터 유출·암호화까지 공격 흐름 노출"
+ },
+ "ds205808": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "NSHC TRLab, \"제조업 노린 사이버공격, 한국 최상위 표적…랜섬웨어 넘어 기술탈취·공급망 침투까지 확산”"
+ },
+ "ds205538": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "누리랩, 독스웨어 파일 유출 차단 기술 특허 등록"
+ },
+ "ds205412": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "북한 라자루스 해킹그룹, 메두사 랜섬웨어로 美 의료기관 타깃 공격"
+ },
+ "ds205319": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "해상으로 번진 랜섬웨어와 공급망 공격…싸이터(CYTUR), ‘2026 해양 사이버 위협 백서’ 통해 위기 경고"
+ },
+ "ds205309": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "비욘드트러스트 원격접속 취약점 ‘랜섬웨어 등 사이버 공격에 악용’...주의"
+ },
+ "ds205137": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[ISDP 2026] KISA 김광연 단장, “공급망 공격부터 AI 위협까지…‘능동적 방어’로 전환해야”"
+ },
+ "ds204896": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "KISA, 2월 9일 조직개편…AI보안산업본부’·‘디지털위협예방본부’ 신설"
+ },
+ "ds204268": {
+  "include": true,
+  "victim": "",
+  "same_as": "p3f5eca1e3125630f",
+  "group": "",
+  "website": "",
+  "note": "교원그룹 보도",
+  "_title": "교원그룹, 랜섬웨어 공격 의심 정황…데이터 외부 유출 ‘가능성’ 확인 후 개인정보위 조사 착수"
+ },
+ "ds203975": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“공식 앱스토어도 안심 못해” 리테일·이커머스 정보탈취·랜섬웨어·피싱 동시 확산"
+ },
+ "ds203244": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "해킹조직 Storm-0249, EDR 위장 공격으로 랜섬웨어 공격 가속"
+ },
+ "ds202935": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“2025년 글로벌 제조기업 랜섬웨어 피해액 180억 달러”…한국 제조업도 위험수위"
+ },
+ "ds202815": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "복수 기관 분석(2025-09 자산운용사 연쇄 공개)",
+  "_title": "[이슈] 한국 자산운용사 30여 곳, 단 한 번의 MSP 침해로 킬린 랜섬웨어에 털렸다…30개 피해 자산운용사 리스트"
+ },
+ "ds202639": {
+  "include": true,
+  "victim": "",
+  "same_as": "S09SRUFOQUlSQ05ELkNPTUBjbG9w",
+  "group": "",
+  "website": "",
+  "note": "대한항공씨앤디서비스(KC&D) 클롭 게시 보도",
+  "_title": "[단독] 클롭 랜섬웨어, 대한항공 기내식 공급사 해킹 당한 기업으로 지목…데이터 탈취 여부는 아직 ‘미공개’"
+ },
+ "ds202488": {
+  "include": true,
+  "victim": "",
+  "same_as": "TEcgRW5lcmd5IFNvbHV0aW9uQGFraXJh",
+  "group": "",
+  "website": "",
+  "note": "LG에너지솔루션 아키라 게시 보도",
+  "_title": "[긴급 속보] 아키라 랜섬웨어 조직, LG에너지솔루션 내부자료 1.7TB 유출 주장…아직 샘플 DB 공개전"
+ },
+ "ds202355": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "에스투더블유, ‘랜섬웨어 공격 근원지 식별·분석 기술’로 과기정통부 장관표창 수상"
+ },
+ "ds201926": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "보안 사각지대 노린 킬린 랜섬웨어, 62개국 700곳 공격…EDR 탐지 우회"
+ },
+ "ds201923": {
+  "include": true,
+  "victim": "",
+  "same_as": "QWx0aW1lZGlhQHFpbGlu",
+  "group": "",
+  "website": "",
+  "note": "알티미디어(KT 계열) 킬린 게시 보도",
+  "_title": "킬린 랜섬웨어 조직, “KT 계열사 알티미디어 해킹” 주장…데이터 공개까지 83시간 카운트다운"
+ },
+ "ds201785": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중소기업 랜섬웨어 피해 93%… AI스페라, KISA와 손잡고 보안 사각 해소 나선다"
+ },
+ "ds201489": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "피해 통신사 실명 없음(재탕 협박 분석)",
+  "_title": "[단독] 해커조직 ‘코인베이스카르텔’, 국내 통신사 신규 해킹 주장…”다크웹에 떠도는 낡은 데이터로 ‘재탕 협박’ 기승”"
+ },
+ "ds201299": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "기원테크, AI-머신러닝 기반 이지플랫폼으로 랜섬웨어 공격에 선제적 방어막 구축"
+ },
+ "ds201265": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[긴급] 중국계 해킹그룹 '스톰-2603', 오픈소스 포렌식 도구 악용해 다중 랜섬웨어 유포중"
+ },
+ "ds201262": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "\"랜섬웨어 해킹그룹 클롭, 오라클 제로데이 취약점 악용해 수십 개 기업 침해\""
+ },
+ "ds201202": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "일본 최대 주류기업 아사히, 랜섬웨어 공격으로 공장 가동 중단…수작업 출하로 전환"
+ },
+ "ds201199": {
+  "include": true,
+  "victim": "",
+  "same_as": "p74b5026fa8a136b5",
+  "group": "",
+  "website": "",
+  "note": "롯데카드 침해 원인 후속 보도",
+  "_title": "[긴급] 글로벌 기업 대상 클롭 랜섬웨어 협박 확산…롯데카드 해킹도 오라클 취약점 관리 부실과 관련"
+ },
+ "ds201122": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "KISIA, 랜섬웨어 최신 공격 동향 공유…민·관 합동 선제 대응체계 논의"
+ },
+ "ds201093": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“추석선물 배송문자, 알고보니 랜섬웨어?\"...명절 사이버 공격 주의보"
+ },
+ "ds200995": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "아키라 랜섬웨어, 소닉월 SSL VPN 침투…OTP MFA까지 뚫렸다"
+ },
+ "ds200785": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "복수 기관 조사 착수 보도",
+  "_title": "개인정보위, 자산운용사 대상 랜섬웨어 개인정보 유출 조사 착수"
+ },
+ "ds169318": {
+  "include": true,
+  "victim": "",
+  "same_as": "p74b5026fa8a136b5",
+  "group": "",
+  "website": "",
+  "note": "롯데카드 침해 후속 보도",
+  "_title": "롯데카드 해킹, 시작은 취약점 패치안된 서버…개인정보 유출은 좀더 조사해야"
+ },
+ "ds169238": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "해커그룹 ‘스톰-0501’, 클라우드 전용 랜섬웨어로 전환…백업 파괴·데이터 암호화·탈취까지"
+ },
+ "ds169146": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "AI 기반 첫 랜섬웨어 ‘PromptLock’ 발견…로컬 LLM 활용 공격 위험성↑"
+ },
+ "ds169125": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2025년 2분기 글로벌 랜섬웨어 피해 전년대비 17% 증가"
+ },
+ "ds168837": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "대기업 노리는 ‘크립토24’ 랜섬웨어 조직…EDR 무력화시키고 공격"
+ },
+ "ds168835": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 감염 증가로 인한 각별한 주의 필요…데이터 백업 8대 수칙"
+ },
+ "ds168832": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "신흥 랜섬웨어 조직 ‘엠바고’, 1년 만에 3천420만 달러 가상화폐 탈취…타깃은 의료기관"
+ },
+ "ds168777": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "데이터복구 ‘랜섬웨어피해지원센터’, 기업 랜섬웨어 예방법 소개"
+ },
+ "ds168768": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "엑스게이트 ‘SSL가시화 솔루션’, 조달청 디지털서비스몰 등록"
+ },
+ "ds168700": {
+  "include": true,
+  "victim": "",
+  "same_as": "p7e9e8cfbde7a5ced",
+  "group": "",
+  "website": "",
+  "note": "예스24 2차 공격 보도",
+  "_title": "예스24, 6월 랜섬웨어 공격 두 달 만에 ‘2차 먹통’…11일 정오 무렵 복구"
+ },
+ "ds168497": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "한국 등 아태지역 랜섬웨어 공격, 더 복합적이고 악랄해져…4중 갈취에 AI 활용 자동화 공격까지"
+ },
+ "ds168488": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "아키라 랜섬웨어, 소닉월 SSL VPN 제로데이 취약점 악용해 공격중…7월 중순 이후 급증"
+ },
+ "ds168344": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중국 해킹조직 ‘스톰-2603’, MS 셰어포인트 제로데이 취약점 악용해 ‘워록’ 랜섬웨어 대량 유포중…주의"
+ },
+ "ds168249": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "과징금 제재 보도(사고 시점·랜섬웨어 여부 불명, 기존 건 없음)",
+  "_title": "SSL-VPN 취약점 방치·취약한 비밀번호로 개인정보 유출…개인정보위, 해성디에스·전남테크노파크에 과징금 제재"
+ },
+ "ds167693": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 조직 헌터스 인터내셔널, 활동 중단…피해 기업에 복호화 툴 무료 배포"
+ },
+ "ds167126": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "5월 랜섬웨어 피해 484건...록빗은 다크웹 사이트 역 해킹 당해"
+ },
+ "ds167065": {
+  "include": true,
+  "victim": "",
+  "same_as": "p618ce5602b45fe9c",
+  "group": "",
+  "website": "",
+  "note": "예스24 1차 공격 피해 규모 보도",
+  "_title": "예스24, 랜섬웨어 피해 규모 100억 원 추산…2,000만 회원 대상 보상조치 나서"
+ },
+ "ds167003": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 조직들, SimpleHelp 취약점과 비정형 수법으로 공격 수위 높여 침해사고 급증"
+ },
+ "ds166936": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "올해 1분기 의료·교육기관 겨냥한 랜섬웨어 공격 급증"
+ },
+ "ds166890": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "다크웹과 메신저 통해 유통되는 피싱 키트, 계정 탈취와 랜섬웨어 공격에 악용"
+ },
+ "ds166866": {
+  "include": true,
+  "victim": "",
+  "same_as": "p618ce5602b45fe9c",
+  "group": "",
+  "website": "",
+  "note": "예스24 1차 공격 보도",
+  "_title": "예스24, 랜섬웨어 공격으로 전면 마비…36시간 만에 해킹 인정 ‘늑장 대응’ 논란"
+ },
+ "ds166729": {
+  "include": true,
+  "victim": "",
+  "same_as": "UXVhZE1pbmVyc0BuaWdodHNwaXJl",
+  "group": "",
+  "website": "",
+  "note": "쿼드마이너 나이트스파이어 게시 보도",
+  "_title": "랜섬웨어 조직 '나이트스파이어', 한국 보안기업 '쿼드마이너'에 지속적 금전요구 협박"
+ },
+ "ds166712": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "퀼린 랜섬웨어, 보안솔루션 취약점 악용해 전 세계 조직 겨냥 사이버 공격"
+ },
+ "ds166710": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "인터록 랜섬웨어 조직, 신생 조직이지만 전 세계 의료기관 집중 공격"
+ },
+ "ds166478": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "드래곤포스 랜섬웨어, MSP 공급망 공격에 심플헬프 악용…다수 고객 피해"
+ },
+ "ds166261": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "개발자 내분으로 유출된 반헬싱 랜섬웨어 소스코드…보안 위협 재점화"
+ },
+ "ds165965": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "락빗 랜섬웨어 조직, 내부 데이터 유출로 치명적 타격"
+ },
+ "ds165129": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 조직 헌터스 인터내셔널, '월드 릭스'로 개명...기존 암호화에서 데이터 탈취후 협박 공격으로 전환"
+ },
+ "ds164881": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "제이커넥트, 랜섬웨어-해킹 1차 방어 면역 제품 ‘파라솔’ 출시"
+ },
+ "ds164701": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "메두사 랜섬웨어 조직, 도난 인증서로 서명된 악성 드라이버 악용해 보안 우회 공격"
+ },
+ "ds164576": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2024년 4분기 랜섬웨어 피해 건수 총 1,899건...전 분기 대비 44% 증가"
+ },
+ "ds164302": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "메두사 랜섬웨어, 2025년 40건 이상 공격…최대 1,500만 달러 요구"
+ },
+ "ds164225": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "블랙 버스타와 CACTUS 랜섬웨어 조직, 동일한 공격툴 사용…BackConnect 모듈 악용해 지속적 제어권 확보"
+ },
+ "ds164163": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "마이크로소프트, 파라곤 파티션 매니저 보안 취약점 경고…랜섬웨어 공격에 악용 확인"
+ },
+ "ds164109": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2024년 4분기 랜섬웨어 피해 1,899건...3분기 대비 44% 증가"
+ },
+ "ds163939": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "블랙 바스타 랜섬웨어 조직 내부 채팅 기록 유출…내부 운영 실태 드러나"
+ },
+ "ds163722": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중국 스파이웨어, RA World 랜섬웨어 공격에 사용"
+ },
+ "ds163526": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2024년 랜섬웨어 피해액 약 1조 1,871억 원...전년 대비 35% 감소"
+ },
+ "ds163364": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "뉴욕혈액센터 랜섬웨어 공격으로 혈액 공급 차질…시스템 중단 5일째"
+ },
+ "ds163211": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 그룹 블랙 바스타, MS팀즈 악용한 랜섬웨어 공격…기업 내부 침투 전략 고도화"
+ },
+ "ds163070": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "파이썬 기반 백도어 활용해 네트워크 장악 후 랜섬웨어 배포 공격 발견돼"
+ },
+ "ds162891": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[주의] 유명 워드프레스 플러그인에 심각한 보안취약점 1년간 방치…전자상거래사이트 해킹 위험"
+ },
+ "ds162248": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "클롭 랜섬웨어, 클레오 취약점 악용해 대규모 데이터 탈취 공격 감행"
+ },
+ "ds161911": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "美 병원, 랜섬웨어 공격으로 31만여 명 환자 정보 유출"
+ },
+ "ds161408": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "헬다운 랜섬웨어, 자이젤 VPN 취약점 노려 기업 네트워크 공격…주의"
+ },
+ "ds161387": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "\"올해 상반기 랜섬웨어 피해 평균 비용 20억 원…협박 방식 고도화\""
+ },
+ "ds161269": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "사이버공격, 중소기업 피해 비중 83%...랜섬웨어 피해는 계속"
+ },
+ "ds161223": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "체크멀, ‘2024 대한민국 디지털 이노베이션 어워드’ 주관기관 표창 수상"
+ },
+ "ds161066": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[긴급] 신종 이미르 랜섬웨어, 러스티스틸러와 결합해 기업 네트워크 공격중"
+ },
+ "ds160706": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "북한 해커, ‘플레이 랜섬웨어’와 협력…외화벌이 공격 증가"
+ },
+ "ds160585": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "소닉월 VPN 취약점 악용해 기업 네트워크 타깃 공격하는 랜섬웨어 확산…주의"
+ },
+ "ds160546": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "체인지 헬스케어 랜섬웨어 공격으로 1억 명 이상 피해 발생...시트릭스 원격 액세스 취약점 악용해 공격"
+ },
+ "ds159449": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 조직, 마이크로소프트 애저 악용해 대규모 데이터 탈취…방어 전략은?"
+ },
+ "ds158794": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2분기 총 1,321건 랜섬웨어 공격 피해 발생...1분기 대비 18% 증가"
+ },
+ "ds158762": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "대량으로 구글 크롬브라우저 자격증명 탈취하는 칠린 랜섬웨어 그룹 등장"
+ },
+ "ds158566": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“가상자산 거래소로 몰리는 해커…피해액 84% 급증”"
+ },
+ "ds158330": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "IT 직원 타깃 공격하는 헌터스 인터내셔널 랜섬웨어 그룹, 신종 RAT 유포중...주의"
+ },
+ "ds158186": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "포춘 50대 기업중 한 곳, 다크 엔젤스 랜섬웨어에 7천5백만 달러 지불...사상 최고액 피해"
+ },
+ "ds157802": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "APT INC 공격그룹, VMware ESXi 서버 노리는 SEXi 랜섬웨어 계속 진화시켜 공격"
+ },
+ "ds157222": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "중국과 북한 해커들의 랜섬웨어 공격, 전 세계 주요 인프라 위협"
+ },
+ "ds157116": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "블랙수트 해킹그룹, CDK 타깃 랜섬웨어 공격해 자동차 딜러 시스템 마비시켜"
+ },
+ "ds157113": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "보안업데이트 안되는 구형 안드로이드 기기 노리는 래틀 RAT…랜섬웨어 공격 주의"
+ },
+ "ds156766": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "블랙 바스타 랜섬웨어 그룹, 윈도우 제로데이 취약점 악용해 공격 확대...주의"
+ },
+ "ds156690": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "S2W, 2년 연속 'FIRST' 연사로 초청…전세계 사이버보안 위한 '록빗' 공격 분석 발표"
+ },
+ "ds156613": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "새로운 리눅스 변종 '타겟컴퍼니 랜섬웨어', VMware ESXi 사용자 타깃 공격"
+ },
+ "ds156515": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "[MPIS 2024] KISA 김준일 책임 “의료기관에 랜섬웨어 공격 집중되는 이유는...”"
+ },
+ "ds156274": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "피해 기업 실명 없음(국내 자동차 부품 기업)",
+  "_title": "로그프레소 “다크웹서 국내 자동차 부품 기업 핵심 자료 거래 중”…랜섬웨어 피해 사례 공개"
+ },
+ "ds156063": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "GE 헬스케어 초음파 사용 병원 주의, 11개 심각한 보안취약점 발견돼...랜섬웨어 및 정보유출 우려"
+ },
+ "ds156055": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "호주 의료기관, 랜섬웨어 공격으로 처방전 정보 대량 유출"
+ },
+ "ds155931": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "블랙 바스타 랜섬웨어, 북미·유럽·호주 전역 500개 이상 기관 공격"
+ },
+ "ds155301": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "헬로키티 랜섬웨어, 헬로구키로 이름 변경…다크웹에 CD 프로젝트 및 시스코 데이터 유출"
+ },
+ "ds155262": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "아틀라시안 취약점 악용해 심각한 피해 일으키는 랜섬웨어 확산"
+ },
+ "ds155127": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "3월 랜섬웨어 공격, 공공기간과 의료분야 중심으로 증가"
+ },
+ "ds155026": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "2024년 1분기 랜섬웨어 공격 감소…그 이유는?"
+ },
+ "ds155017": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "새로운 랜섬웨어 그룹 ‘랜섬허브’, 의료기관 해킹해 2,200만 달러 요구"
+ },
+ "ds154983": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "심각한 취약점에 노출된 9만2천대 이상 디링크 NAS 장치…랜섬웨어 및 데이터 유출 주의"
+ },
+ "ds154890": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "화이트디펜더 RDR, 랜섬웨어 공격 실시간 탐지 차단, 복원"
+ },
+ "ds154883": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어 공격그룹 SEXi, VMware ESXi 서버와 백업 표적 공격…주의"
+ },
+ "ds154864": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "팔로알토 네트웍스 ‘랜섬웨어 공격 분석 보고서’ 공개"
+ },
+ "ds154803": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "스코틀랜드 의료기관 랜섬웨어 공격으로 환자 데이터 유출"
+ },
+ "ds154109": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "고스트섹-스토머스 랜섬웨어 조직, 동맹 맺고 신종 서비스형 랜섬웨어 공격툴 개발…대규모 공격 예고"
+ },
+ "ds154013": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어, 84% 기업이 몸값 지불…이중 78%가 같은 조직에 다시 공격 받아"
+ },
+ "ds153932": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "의료기관 타깃 블랙캣 랜섬웨어 표적 공격 주의보 발령"
+ },
+ "ds153903": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "티센크루프 공장, 랜섬웨어 공격 당해 IT시스템 중단"
+ },
+ "ds153810": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "인섬니악 게임즈, 랜섬웨어 공격으로 대규모 데이터 유출 사고 발생"
+ },
+ "ds153653": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "아키라 랜섬웨어 그룹, 시스코 등 보안취약점 악용해 공격…주의"
+ },
+ "ds153628": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "최윤환 프루프포인트 매니저 “랜섬웨어보다 더 심각한 BEC 공격…새로운 관점에서 대응해야”"
+ },
+ "ds153514": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "랜섬웨어, 큰 돈 벌기 위해 대기업 타깃 공격…어떻게 대비해야 하나"
+ },
+ "ds153448": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "“랜섬웨어 피해액, 2023년 10억 달러 넘어…역대 최고액”"
+ },
+ "ds153165": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "대형 수자원 기반시설 기업 2곳, 랜섬웨어 공격으로 데이터 유출...비트코인 요구"
+ },
+ "ds153082": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "AI의 발전과 함께 성장하는 사이버공격 조직…임박한 AI 기반 랜섬웨어 공격"
+ },
+ "ds153002": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "유명 프랜차이즈 ‘서브웨이’, 락빗 랜섬웨어 공격 받아 수백기가 정보 유출…랜섬머니 요구중"
+ },
+ "ds152983": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "팀뷰어(TeamViewer) 악용해 기업 타깃 랜섬웨어 공격 발견돼...주의"
+ },
+ "ds152982": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "반스, 수프림, 노스페이스 브랜드 모회사 VFC, 랜섬웨어 공격으로 3,500만 명 고객 데이터 유출"
+ },
+ "ds152954": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "‘아키라’ 랜섬웨어, 유명 청바지 메이커 ‘덴햄’ 공격…100GB 민감 데이터 탈취"
+ },
+ "ds152770": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "로그프레소 “연말연시, 정부기관 도메인 가장한 공격 빈번하게 발생\""
+ },
+ "ds152758": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "대형 의료서비스 기업 HMG헬스케어, 랜섬웨어 공격으로 환자·직원 데이터 대규모 유출"
+ },
+ "ds152730": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "MSSQL 타깃으로 한 대규모 사이버 공격 발생…미믹 랜섬웨어 주의"
+ },
+ "ds152693": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "기독교 단체 공격해 비트코인 요구한 리시다 랜섬웨어 조직…종교단체 공격 증가"
+ },
+ "ds152688": {
+  "include": false,
+  "victim": "",
+  "same_as": "",
+  "group": "",
+  "website": "",
+  "note": "국내 특정 기관 피해 사고 아님(해외 사건·동향·기술·제품 기사)",
+  "_title": "플레인비트 “침해사고, 원인 규명과 대응이 가장 중요…랜섬웨어가 가장 위협”"
+ }
+}

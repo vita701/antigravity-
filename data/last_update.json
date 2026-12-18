@@ -1,13 +1,16 @@
 {
- "run_at": "2026-12-17 21:41 UTC",
- "source_updated": "2026-12-17 20:20 UTC",
- "previous_updated": "2026-12-17 21:20 UTC",
- "total": 229,
- "new_count": 0,
+ "run_at": "2026-12-17 22:10 UTC",
+ "source_updated": "2026-12-17 21:50 UTC",
+ "previous_updated": "2026-12-17 21:50 UTC",
+ "total": 230,
+ "new_count": 2,
  "removed_count": 0,
  "changed_count": 0,
  "pending_count": 0,
- "new": {},
+ "new": {
+  "QWNjdXZlckBldmVyZXN0": "2026-11-20 · everest · Accuver (재분류)",
+  "k85a53a772cc10632": "2026-12-09 · Gunra · 루치노바(Lucinova) (국내 언론)"
+ },
  "removed": {},
  "changed": {}
 }

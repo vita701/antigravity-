@@ -5957,5 +5957,60 @@
   "_group": "",
   "_src_hash": "dfdc7a32f51b",
   "_enriched_at": "2026-12-17"
+ },
+ "QWNjdXZlckBldmVyZXN0": {
+  "desc_ko": "[AI 생성 설명] 해당 없음. Accuver는 신뢰할 만한 검증 정보가 없어 정확한 설명을 제공할 수 없다는 내용(그룹 게시 설명이 아닌 수집 플랫폼의 자동 생성 문구).",
+  "name_ko": "LIG아큐버(주) (해외 브랜드 Accuver)",
+  "name_en": "LIG Accuver Co., Ltd. (Accuver)",
+  "industry_ko": "통신장비 – 이동통신 품질 측정·계측장비",
+  "business_ko": "이동통신망 품질 측정 솔루션, 스몰셀, 방산·자동차 전장 제품",
+  "hq_ko": "경기 성남시 분당구",
+  "founded": "2000",
+  "listing": "KOSDAQ 073490",
+  "corp_group": "LIG그룹 (2020년 LIG넥스원 최대주주)",
+  "size_ko": "중소기업",
+  "revenue_ko": null,
+  "employees_ko": null,
+  "homepage": "https://www.accuver.com",
+  "company_key": "accuver.com",
+  "auto_value_chain": false,
+  "match_confidence": "medium",
+  "match_note_ko": "게시명 Accuver·도메인 accuver.com은 LIG아큐버(구 이노와이어리스)의 글로벌 브랜드. 국내 본사 피해인지 해외 판매법인·별도 시스템 피해인지는 미확인(데일리시큐 2026-11-21).",
+  "country_check": "원본 국가 공란. 국내 상장사의 해외 브랜드로 국내 기업 피해 가능성이 높으나 해외 법인 피해일 수 있음.",
+  "sources": [
+   "https://www.dailysecu.com/news/articleView.html?idxno=209645",
+   "https://thevc.kr/ligaccuver"
+  ],
+  "_name": "Accuver",
+  "_group": "everest",
+  "_src_hash": "48958b4bfa32",
+  "_enriched_at": "2026-12-17"
+ },
+ "k85a53a772cc10632": {
+  "desc_ko": "랜섬웨어 조직 건라(Gunra)가 현대코퍼레이션의 자동차 부품 제조 자회사 루치노바(Lucinova)를 해킹해 1TB 규모 데이터를 탈취했다고 주장했다. 다크웹 게시물에 기업 로고·국가·업종과 함께 약 3일의 공개 카운트다운이 표시됐다(데일리시큐 2026-12-09).",
+  "name_ko": "루치노바(Lucinova)",
+  "name_en": "Lucinova",
+  "industry_ko": "자동차 부품 제조",
+  "business_ko": null,
+  "hq_ko": null,
+  "founded": null,
+  "listing": "비상장",
+  "corp_group": "현대코퍼레이션 (보도 기준)",
+  "size_ko": null,
+  "revenue_ko": null,
+  "employees_ko": null,
+  "homepage": null,
+  "company_key": null,
+  "auto_value_chain": true,
+  "match_confidence": "low",
+  "match_note_ko": "데일리시큐 보도만 근거. 법인명·소재지·현대코퍼레이션과의 지분 관계는 공개 자료로 확인되지 않음. ransomware.live 목록에는 없음.",
+  "country_check": null,
+  "sources": [
+   "https://www.dailysecu.com/news/articleView.html?idxno=210115"
+  ],
+  "_name": "루치노바(Lucinova)",
+  "_group": "Gunra",
+  "_src_hash": "8053ccdede5e",
+  "_enriched_at": "2026-12-17"
  }
 }

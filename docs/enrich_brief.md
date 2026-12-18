@@ -7,6 +7,7 @@
 필드: key, source, name(게시명), group, discovered, sector, website, description, reason("신규" | "설명 변경").
 - source "leak"·"reclass": 랜섬웨어 그룹 유출 사이트 게시. description은 그룹 게시글 또는 ransomware.live 설명("[AI generated]"는 AI 생성 설명). reclass는 ransomware.live가 다른 국가(orig_country)로 분류했지만 한국 기업으로 판단해 포함한 건.
 - source "press": 언론에 보도된 국내 사이버 공격(유출 주장 아님). name은 기관명(영문·불어 표기일 수 있음), description은 ransomware.live의 기사 요약(불어·영어일 수 있음), articles에 기사 제목·URL. group은 대개 비어 있음. 랜섬웨어가 아닌 해킹 사고일 수 있으니 desc_ko에 사고 유형을 기사 내용대로 적는다.
+  origin이 ["kr"]이면 국내 언론(데일리시큐) 기사에서 온 건으로 name은 검토자가 적은 한글 기관명, description은 '제목 — 요약' 형식의 한국어. desc_ko는 번역 대신 요약을 다듬어 적는다.
 reason이 "설명 변경"이면 `data/enrichment.json`의 같은 key 항목을 참고해 기업정보는 유지하고 desc_ko만 새로 번역해도 된다.
 
 ## 레코드별 작업
